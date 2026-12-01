@@ -98,6 +98,8 @@
 html {
   scroll-behavior: smooth;
   font-size: 16px;
+  overflow-x: hidden;
+  max-width: 100%;
 }
 
 body {
@@ -106,6 +108,7 @@ body {
   color: var(--dark-text);
   line-height: 1.6;
   overflow-x: hidden;
+  max-width: 100%;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -399,8 +402,9 @@ body.cursor-view .custom-cursor-ring {
    Chapter 1: Hero Section (PS5 Cinematic Hardware Launch)
    ========================================================================== */
 .hero {
-  padding: 64px 0 88px;
+  padding: 56px 0 80px;
   min-height: calc(100vh - 68px);
+  min-height: calc(100svh - 68px);
   background: radial-gradient(ellipse 75% 65% at 70% 40%, rgba(0, 112, 209, 0.38), transparent 70%),
               linear-gradient(180deg, #020817 0%, #041330 55%, #05183d 100%);
   display: flex;
@@ -1824,7 +1828,8 @@ body.cursor-view .custom-cursor-ring {
     display: none;
   }
 
-  .nav-menu.active {
+  .nav-menu.active,
+  .nav-menu.open {
     display: flex;
   }
 
@@ -1898,6 +1903,7 @@ body.cursor-view .custom-cursor-ring {
 .ps-shelf-item {
   display: flex;
   flex: 0 0 78px;
+  min-width: 78px;
   border-right: 1px solid rgba(15, 23, 42, 0.09);
   background: #f8f9fb;
   transition: flex 0.55s var(--ease-ps), background 0.3s ease;
@@ -1909,7 +1915,8 @@ body.cursor-view .custom-cursor-ring {
 }
 
 .ps-shelf-item.is-open {
-  flex: 1 1 auto;
+  flex: 1 1 0%;
+  min-width: 0;
   background: #ffffff;
 }
 
@@ -1970,27 +1977,24 @@ body.cursor-view .custom-cursor-ring {
 }
 
 .ps-shelf-panel {
-  flex: 1;
+  flex: 1 1 0%;
   min-width: 0;
   display: grid;
   grid-template-columns: 1fr 1.05fr;
   gap: 36px;
   padding: 0;
-  max-width: 0;
   align-items: center;
   opacity: 0;
-  transform: translateX(18px);
+  transform: translateX(16px);
   overflow: hidden;
   pointer-events: none;
   transition:
     opacity 0.45s var(--ease-ps),
-    transform 0.55s var(--ease-ps),
-    max-width 0.6s var(--ease-ps),
-    padding 0.5s var(--ease-ps);
+    transform 0.5s var(--ease-ps),
+    padding 0.45s var(--ease-ps);
 }
 
 .ps-shelf-item.is-open .ps-shelf-panel {
-  max-width: 1400px;
   padding: 40px;
   opacity: 1;
   transform: translateX(0);
@@ -2086,8 +2090,11 @@ body.cursor-view .custom-cursor-ring {
     min-height: auto;
   }
 
-  .ps-shelf-item {
+  .ps-shelf-item,
+  .ps-shelf-item.is-open {
     flex: none;
+    min-width: 0;
+    width: 100%;
     flex-direction: column;
     border-right: none;
     border-bottom: 1px solid rgba(15, 23, 42, 0.1);
@@ -2097,25 +2104,32 @@ body.cursor-view .custom-cursor-ring {
     width: 100%;
     flex: none;
     flex-direction: row;
-    padding: 18px 22px;
+    gap: 12px;
+    padding: 16px 20px;
   }
 
   .ps-shelf-spine-name {
     writing-mode: horizontal-tb;
     transform: none;
+    white-space: normal;
+    text-align: left;
+    flex: 1;
+    font-size: 1rem;
   }
 
   .ps-shelf-panel {
+    flex: none;
+    width: 100%;
     grid-template-columns: 1fr;
-    max-width: none;
+    gap: 20px;
     max-height: 0;
-    padding: 0 24px;
-    transform: translateY(10px);
+    padding: 0 20px;
+    transform: translateY(8px);
   }
 
   .ps-shelf-item.is-open .ps-shelf-panel {
-    max-height: 900px;
-    padding: 24px;
+    max-height: 1400px;
+    padding: 20px;
     transform: translateY(0);
   }
 }
@@ -2520,5 +2534,106 @@ body.cursor-view .custom-cursor-ring {
     right: 14px;
     bottom: 68px;
     max-width: none;
+  }
+}
+
+
+/* ==========================================================================
+   Additional Desktop & Mobile Polish (Zero Overflow / Clean Touch Targets)
+   ========================================================================== */
+@media (max-width: 960px) {
+  .section-padding,
+  .split-section {
+    padding: 72px 0;
+  }
+
+  .hero {
+    padding: 44px 0 68px;
+    min-height: calc(100svh - 68px);
+  }
+
+  .hero-grid {
+    gap: 36px;
+    text-align: center;
+  }
+
+  .hero-subtitle {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-role-pills,
+  .hero-ctas {
+    justify-content: center;
+  }
+
+  .nav-menu {
+    z-index: 999;
+    box-shadow: 0 20px 44px rgba(0, 0, 0, 0.6);
+  }
+}
+
+@media (max-width: 768px) {
+  .ps-shape {
+    width: 38px;
+    height: 38px;
+    font-size: 1.3rem;
+    opacity: 0.35;
+  }
+
+  .shape-triangle { top: 4%; left: 3%; }
+  .shape-cross { top: 4%; right: 3%; }
+  .shape-circle { bottom: 4%; left: 3%; top: auto; }
+  .shape-square { bottom: 4%; right: 3%; }
+}
+
+@media (max-width: 600px) {
+  .mascot-container {
+    max-width: 280px;
+    height: 280px;
+  }
+
+  .hero-mascot-img {
+    width: 220px;
+    height: 220px;
+  }
+
+  .rotating-seal {
+    transform: scale(0.82);
+    transform-origin: bottom left;
+  }
+
+  .marquee-card {
+    width: 220px;
+    height: 165px;
+  }
+
+  .about-photos-pair {
+    gap: 10px;
+  }
+
+  .about-photo-tag {
+    font-size: 0.66rem;
+    padding: 3px 8px;
+  }
+
+  .contact-email-link,
+  .contact-val {
+    font-size: 0.98rem;
+    word-break: break-word;
+  }
+
+  .astro-guide-card {
+    padding: 28px 20px 24px;
+  }
+
+  .astro-guide-avatar-wrap {
+    width: 120px;
+    height: 120px;
+  }
+
+  .astro-guide-avatar {
+    width: 112px;
+    height: 112px;
   }
 }
