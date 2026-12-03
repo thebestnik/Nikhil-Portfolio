@@ -4,7 +4,9 @@
 
 document.addEventListener("DOMContentLoaded", () => {
   initTheme();
+  initCustomCursor();
   renderProjects();
+  initDynamicGlow();
   initHeroParallax();
   initTimelineAnimation();
   initScrollAnimations();
@@ -12,9 +14,13 @@ document.addEventListener("DOMContentLoaded", () => {
   initEmailClipboard();
   initHeaderHide();
   initFaqAccordion();
+  initInteractiveCardSpotlights();
   initProjectFilterTabs();
   initKeyboardShortcuts();
   initMultilingualMascot();
+  initCraftCards();
+  initPlayStationSymbols();
+  initAstroGuide();
   
   // Clean up any old identity mode attributes
   document.documentElement.removeAttribute("data-mode");
@@ -23,24 +29,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
 /* --- Theme Management --- */
 function initTheme() {
-  const toggleBtn = document.getElementById("themeToggle");
-  const storedTheme = localStorage.getItem("theme");
-  
-  // Default to warm creamy light theme unless user explicitly chose dark
-  let currentTheme = storedTheme ? storedTheme : "light";
-  
-  document.documentElement.setAttribute("data-theme", currentTheme);
-  
-  if (toggleBtn) {
-    toggleBtn.addEventListener("click", () => {
-      let activeTheme = document.documentElement.getAttribute("data-theme");
-      let nextTheme = activeTheme === "dark" ? "light" : "dark";
-      
-      document.documentElement.setAttribute("data-theme", nextTheme);
-      localStorage.setItem("theme", nextTheme);
-      showToast(nextTheme === "dark" ? "🌙 Dark theme active (Press T)" : "☀️ Cream theme active (Press T)");
-    });
-  }
+  localStorage.removeItem("theme");
+  document.documentElement.setAttribute("data-theme", "ps5");
 }
 
 /* --- Interactive Custom Cursor --- */
@@ -119,62 +109,120 @@ function initCustomCursor() {
   });
 }
 
-/* --- Dynamic Projects Rendering & Case Studies --- */
-function renderProjects() {
-  const bestGrid = document.getElementById("bestWorksGrid");
-  const labsGrid = document.getElementById("labsGrid");
-  const actionGrid = document.getElementById("actionGrid");
-  
-  if (typeof projects === "undefined") return;
+/* --- Dynamic Projects Rendering & Anushka-Inspired Work Shelves --- */
+let activeShelfIndex = 0;
+let activeLabsShelfIndex = 0;
+let bestProjectsCache = [];
+let labsProjectsCache = [];
 
-  // Clear existing elements
-  if (bestGrid) bestGrid.innerHTML = "";
-  if (labsGrid) labsGrid.innerHTML = "";
-  if (actionGrid) actionGrid.innerHTML = "";
+function setOpenShelfItem(listId, index) {
+  const shelfItems = document.querySelectorAll(`#${listId} .ps-shelf-item`);
+  if (!shelfItems.length) return;
+  const nextIdx = (index + shelfItems.length) % shelfItems.length;
+  if (listId === "workShelfList") activeShelfIndex = nextIdx;
+  if (listId === "labsShelfList") activeLabsShelfIndex = nextIdx;
 
-  projects.forEach((proj) => {
-    const card = document.createElement("div");
-    card.className = "project-card reveal interactive-card fade-in";
-    
-    // Build tags
+  shelfItems.forEach((item, i) => {
+    const isOpen = i === nextIdx;
+    item.classList.toggle("is-open", isOpen);
+    const spine = item.querySelector(".ps-shelf-spine");
+    if (spine) spine.setAttribute("aria-expanded", isOpen ? "true" : "false");
+  });
+}
+
+function buildShelfList(listEl, listId, items, contextMap) {
+  if (!listEl || !items.length) return;
+  listEl.innerHTML = "";
+
+  items.forEach((proj, idx) => {
+    const li = document.createElement("li");
+    li.className = `ps-shelf-item${idx === 0 ? " is-open" : ""}`;
+    li.setAttribute("data-item", idx);
+
+    const isVideo = proj.cover && (proj.cover.endsWith(".mp4") || proj.cover.endsWith(".webm"));
     const tagsHtml = proj.tags.map(tag => `<span class="tag-badge">${tag}</span>`).join("");
-    
-    // Action button inside card header or footer
-    let actionBtnHtml = `
-      <button class="project-action-btn" aria-label="Open project case study">
-        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-        </svg>
+    const contextLine = contextMap[proj.id] || proj.role;
+
+    const primaryCtaText = proj.hasCaseStudy ? "Read the case study →" : "Explore project →";
+    const liveBtnHtml = proj.link && proj.link !== "#" && proj.link !== ""
+      ? `<a href="${proj.link}" target="_blank" rel="noopener" class="ps-shelf-btn-outline">Visit Live ↗</a>`
+      : "";
+    const mediumBtnHtml = proj.mediumLink
+      ? `<a href="${proj.mediumLink}" target="_blank" rel="noopener" class="ps-shelf-btn-outline">Medium ↗</a>`
+      : "";
+
+    li.innerHTML = `
+      <button class="ps-shelf-spine" type="button" aria-expanded="${idx === 0 ? "true" : "false"}">
+        <span class="ps-shelf-num">${proj.id}</span>
+        <span class="ps-shelf-spine-name">${proj.title}</span>
+        <span class="ps-shelf-dot" aria-hidden="true"></span>
       </button>
+      <div class="ps-shelf-panel">
+        <div class="ps-shelf-text">
+          <div class="ps-shelf-context">
+            <span>${proj.id}</span>
+            <span>·</span>
+            <span>${contextLine}</span>
+          </div>
+          <h3 class="ps-shelf-title">${proj.title}</h3>
+          <p class="ps-shelf-desc">${proj.description}</p>
+          <div class="ps-shelf-tags">
+            ${proj.metric ? `<span class="project-metric-badge" style="margin-bottom:0;">${proj.metric}</span>` : ""}
+            ${tagsHtml}
+          </div>
+          <div class="ps-shelf-actions">
+            <button type="button" class="btn btn-ps-primary ps-shelf-case-btn">${primaryCtaText}</button>
+            ${mediumBtnHtml}
+            ${liveBtnHtml}
+          </div>
+        </div>
+        <div class="ps-shelf-media">
+          ${isVideo
+            ? `<video src="${proj.cover}" autoplay loop muted playsinline></video>`
+            : `<img src="${proj.cover}" alt="${proj.title}" loading="lazy">`
+          }
+        </div>
+      </div>
     `;
 
-    // Category label
-    let categoryLabel = proj.category === "best" ? "Core User Experience" : (proj.category === "labs" ? "Product & Frontend Design" : "Visual Redesign");
+    li.querySelector(".ps-shelf-spine").addEventListener("click", () => {
+      setOpenShelfItem(listId, idx);
+    });
 
-    const isVideo = proj.cover && (proj.cover.endsWith('.mp4') || proj.cover.endsWith('.webm') || proj.cover.endsWith('.mov'));
+    const handleOpen = () => {
+      if (!proj.hasCaseStudy && proj.link && proj.link !== "#" && proj.link !== "") {
+        window.open(proj.link, "_blank", "noopener,noreferrer");
+      } else {
+        openProjectModal(proj);
+      }
+    };
+
+    li.querySelector(".ps-shelf-case-btn").addEventListener("click", handleOpen);
+    li.querySelector(".ps-shelf-media").addEventListener("click", handleOpen);
+
+    listEl.appendChild(li);
+  });
+}
+
+function renderProjectMarquee() {
+  const track = document.getElementById("projectMarqueeTrack");
+  if (!track || typeof projects === "undefined") return;
+  track.innerHTML = "";
+
+  // Duplicate projects twice for a seamless infinite circular loop
+  const loopItems = [...projects, ...projects];
+  loopItems.forEach((proj) => {
+    const isVideo = proj.cover && (proj.cover.endsWith(".mp4") || proj.cover.endsWith(".webm"));
+    const card = document.createElement("div");
+    card.className = "marquee-card";
+    card.style.cursor = "pointer";
     card.innerHTML = `
-      <div class="project-cover-container">
-        ${isVideo 
-          ? `<video class="project-cover-img" src="${proj.cover}" autoplay loop muted playsinline></video>`
-          : `<img class="project-cover-img" src="${proj.cover}" alt="${proj.title} Cover Image" loading="lazy">`
-        }
-      </div>
-      
-      <div class="project-card-info">
-        ${proj.metric ? `<div class="project-metric-badge">${proj.metric}</div>` : ''}
-        <span class="project-category-meta">${categoryLabel}</span>
-        <div class="project-title-row">
-          <h3 class="project-title">${proj.title}</h3>
-          ${actionBtnHtml}
-        </div>
-        <p class="project-description">${proj.description}</p>
-        <div class="project-tags">
-          ${tagsHtml}
-        </div>
-      </div>
+      <div class="card-speech-bubble">${proj.title}</div>
+      ${isVideo
+        ? `<video src="${proj.cover}" autoplay loop muted playsinline></video>`
+        : `<img src="${proj.cover}" alt="${proj.title}" loading="lazy">`
+      }
     `;
-    
-    // Modal toggle or direct link navigation on clicking cards
     card.addEventListener("click", () => {
       if (!proj.hasCaseStudy && proj.link && proj.link !== "#" && proj.link !== "") {
         window.open(proj.link, "_blank", "noopener,noreferrer");
@@ -182,24 +230,36 @@ function renderProjects() {
         openProjectModal(proj);
       }
     });
-    
-    // Custom cursor text hover states
-    card.addEventListener("mouseenter", () => {
-      document.body.classList.add("cursor-view");
-    });
-    card.addEventListener("mouseleave", () => {
-      document.body.classList.remove("cursor-view");
-    });
-    
-    // Distribute to respective containers
-    if (proj.category === "best" && bestGrid) {
-      bestGrid.appendChild(card);
-    } else if (proj.category === "labs" && labsGrid) {
-      labsGrid.appendChild(card);
-    } else if (proj.category === "action" && actionGrid) {
-      actionGrid.appendChild(card);
-    }
+    track.appendChild(card);
   });
+}
+
+function renderProjects() {
+  const shelfList = document.getElementById("workShelfList");
+  const labsShelfList = document.getElementById("labsShelfList");
+  
+  if (typeof projects === "undefined") return;
+
+  renderProjectMarquee();
+
+  bestProjectsCache = projects.filter(p => p.category === "best");
+  buildShelfList(shelfList, "workShelfList", bestProjectsCache, {
+    "01": "For patients across Jaipur",
+    "02": "For distraction-free daily focus",
+    "03": "For confident new investors"
+  });
+
+  labsProjectsCache = projects.filter(p => p.category === "labs");
+  buildShelfList(labsShelfList, "labsShelfList", labsProjectsCache, {
+    "04": "Clinical branding & local SEO",
+    "05": "Interactive canvas video-scrub",
+    "06": "Character ability motion showcase",
+    "07": "Comic-inspired interactive layout"
+  });
+  
+  // Initialize 3D Perspective Tilt & Spotlight card coordinates
+  init3DTilt();
+  initInteractiveCardSpotlights();
 }
 
 /* --- Project Case Study Modal --- */
@@ -653,19 +713,7 @@ function initProjectFilterTabs() {
 /* 3. Keyboard Accessibility Shortcuts (T for Theme, Esc for Modal) */
 function initKeyboardShortcuts() {
   window.addEventListener("keydown", (e) => {
-    // Avoid triggering when user is in input or textarea
     if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA" || e.target.isContentEditable) return;
-    
-    // Press 'T' or 't' to toggle light/dark theme
-    if (e.key === "t" || e.key === "T") {
-      let activeTheme = document.documentElement.getAttribute("data-theme") || "light";
-      let nextTheme = activeTheme === "dark" ? "light" : "dark";
-      document.documentElement.setAttribute("data-theme", nextTheme);
-      localStorage.setItem("theme", nextTheme);
-      showToast(nextTheme === "dark" ? "🌙 Dark theme active" : "☀️ Light theme active");
-    }
-    
-    // Press 'Escape' to close modal
     if (e.key === "Escape") {
       closeProjectModal();
     }
@@ -717,19 +765,277 @@ function initMultilingualMascot() {
   });
 }
 
-/* 6. Interactive Craft & Product Pillars */
-function initCraftCards() {
-  const craftCards = document.querySelectorAll(".craft-card");
-  if (!craftCards.length) return;
+/* 6. DualSense-Inspired Interactive Craft & Product Pillars Carousel */
+const CRAFT_PILLARS = [
+  {
+    badge: "⚡ Easy to Use",
+    metricNum: "-60%",
+    metricLabel: "Drop-offs",
+    title: "Make it Simple",
+    desc: "No confusion, no dead ends — just flows that work the first time, every time.",
+    insight: "At MediSetu, turned a 6-step booking process into 2 taps. Users loved it."
+  },
+  {
+    badge: "📐 Consistent",
+    metricNum: "100%",
+    metricLabel: "Tokenized",
+    title: "Build Design Systems",
+    desc: "Every component built once, used everywhere. Consistent, clean, and dev-ready.",
+    insight: "At Webknot, building a component system where every piece works perfectly together."
+  },
+  {
+    badge: "🪄 Feels Alive",
+    metricNum: "60 FPS",
+    metricLabel: "Smooth Motion",
+    title: "Small Details, Big Impact",
+    desc: "The small moments — a smooth hover, a satisfying tap — make a great product feel human.",
+    insight: "Every hover, tap, and transition is tuned to feel just right — nothing jarring, nothing slow."
+  },
+  {
+    badge: "📊 Results-Driven",
+    metricNum: "+42%",
+    metricLabel: "Usability Score",
+    title: "Design That Moves Numbers",
+    desc: "Good design isn't just pretty — it gets more people to stay, click, and come back.",
+    insight: "NextLeap trained me to connect every design decision to real business outcomes and user behavior."
+  }
+];
 
-  craftCards.forEach(card => {
-    card.addEventListener("mouseenter", () => {
-      craftCards.forEach(c => c.classList.remove("active"));
-      card.classList.add("active");
+function initCraftCards() {
+  const tabs = document.querySelectorAll(".ps-feature-tab");
+  const dots = document.querySelectorAll("#craftDots .ps-dot");
+  const prevBtn = document.getElementById("craftPrevBtn");
+  const nextBtn = document.getElementById("craftNextBtn");
+  const stageBadge = document.getElementById("stageBadge");
+  const stageMetric = document.getElementById("stageMetric");
+  const stageTitle = document.getElementById("stageTitle");
+  const stageDesc = document.getElementById("stageDesc");
+  const stageInsight = document.getElementById("stageInsight");
+
+  if (!tabs.length || !stageTitle) return;
+
+  let currentIndex = 0;
+
+  function setPillar(index) {
+    currentIndex = (index + CRAFT_PILLARS.length) % CRAFT_PILLARS.length;
+    const data = CRAFT_PILLARS[currentIndex];
+
+    tabs.forEach((tab, i) => {
+      const isActive = i === currentIndex;
+      tab.classList.toggle("active", isActive);
+      tab.setAttribute("aria-selected", isActive ? "true" : "false");
     });
-    card.addEventListener("click", () => {
-      craftCards.forEach(c => c.classList.remove("active"));
-      card.classList.add("active");
+
+    dots.forEach((dot, i) => {
+      dot.classList.toggle("active", i === currentIndex);
+    });
+
+    stageBadge.textContent = data.badge;
+    stageMetric.innerHTML = `<strong>${data.metricNum}</strong> ${data.metricLabel}`;
+    stageTitle.textContent = data.title;
+    stageDesc.textContent = data.desc;
+    stageInsight.textContent = data.insight;
+  }
+
+  tabs.forEach((tab, idx) => {
+    tab.addEventListener("click", () => setPillar(idx));
+  });
+
+  dots.forEach((dot, idx) => {
+    dot.addEventListener("click", () => setPillar(idx));
+  });
+
+  if (prevBtn) prevBtn.addEventListener("click", () => setPillar(currentIndex - 1));
+  if (nextBtn) nextBtn.addEventListener("click", () => setPillar(currentIndex + 1));
+}
+
+
+/* 7. Playable PlayStation Symbols (△ ○ × □) Throughout the Site */
+function playPSChime(freq) {
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    if (!window._psAudioCtx) window._psAudioCtx = new AudioCtx();
+    const ctx = window._psAudioCtx;
+    if (ctx.state === "suspended") ctx.resume();
+
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(freq, ctx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(freq * 1.45, ctx.currentTime + 0.09);
+
+    gain.gain.setValueAtTime(0.06, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.16);
+
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start();
+    osc.stop(ctx.currentTime + 0.17);
+  } catch (e) {
+    // Audio optional
+  }
+}
+
+function spawnSymbolBurst(x, y) {
+  const symbols = [
+    { char: "△", color: "#34d399" },
+    { char: "○", color: "#fb7185" },
+    { char: "×", color: "#38bdf8" },
+    { char: "□", color: "#e879f9" }
+  ];
+
+  for (let i = 0; i < 6; i++) {
+    const s = symbols[i % symbols.length];
+    const el = document.createElement("span");
+    el.className = "ps-burst-particle";
+    el.textContent = s.char;
+    el.style.color = s.color;
+    el.style.left = x + "px";
+    el.style.top = y + "px";
+    const angle = (Math.PI * 2 * i) / 6 + (Math.random() * 0.4 - 0.2);
+    const dist = 42 + Math.random() * 34;
+    el.style.setProperty("--tx", `${Math.cos(angle) * dist}px`);
+    el.style.setProperty("--ty", `${Math.sin(angle) * dist}px`);
+    el.style.setProperty("--rot", `${Math.round(Math.random() * 90 - 45)}deg`);
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 820);
+  }
+}
+
+function initPlayStationSymbols() {
+  const buttons = document.querySelectorAll("[data-ps-action]");
+  if (!buttons.length) return;
+
+  const freqMap = {
+    craft: 523.25, // C5
+    cycle: 587.33, // D5
+    work: 659.25,  // E5
+    labs: 783.99   // G5
+  };
+
+  buttons.forEach(btn => {
+    btn.addEventListener("click", (e) => {
+      const action = btn.getAttribute("data-ps-action");
+      const rect = btn.getBoundingClientRect();
+      const cx = e.clientX || rect.left + rect.width / 2;
+      const cy = e.clientY || rect.top + rect.height / 2;
+
+      spawnSymbolBurst(cx, cy);
+      playPSChime(freqMap[action] || 587.33);
+
+      if (action === "craft") {
+        const craftSec = document.getElementById("craft");
+        if (craftSec) craftSec.scrollIntoView({ behavior: "smooth", block: "start" });
+        const nextBtn = document.getElementById("craftNextBtn");
+        if (nextBtn) nextBtn.click();
+        showToast("△ Jumped to Design Craft");
+      } else if (action === "cycle") {
+        const workSec = document.getElementById("work-best");
+        if (workSec) workSec.scrollIntoView({ behavior: "smooth", block: "start" });
+        setOpenShelfItem("workShelfList", activeShelfIndex + 1);
+        const activeProj = bestProjectsCache[activeShelfIndex];
+        if (activeProj) showToast(`○ Shelf ${activeProj.id}: ${activeProj.title}`);
+      } else if (action === "work") {
+        const workSec = document.getElementById("work-best");
+        if (workSec) workSec.scrollIntoView({ behavior: "smooth", block: "start" });
+        const activeProj = bestProjectsCache[activeShelfIndex];
+        if (activeProj) {
+          setTimeout(() => openProjectModal(activeProj), 350);
+        }
+      } else if (action === "labs") {
+        const labsSec = document.getElementById("work-labs");
+        if (labsSec) labsSec.scrollIntoView({ behavior: "smooth", block: "start" });
+        setOpenShelfItem("labsShelfList", activeLabsShelfIndex + 1);
+        const activeLab = labsProjectsCache[activeLabsShelfIndex];
+        if (activeLab) showToast(`□ Creative Work ${activeLab.id}: ${activeLab.title}`);
+      }
+    });
+  });
+}
+
+/* 8. Astro Bot Center-Stage Interactive Guide */
+function initAstroGuide() {
+  const trigger = document.getElementById("heroAstroTrigger");
+  const overlay = document.getElementById("astroGuideOverlay");
+  const closeBtn = document.getElementById("astroGuideClose");
+  const msgEl = document.getElementById("astroGuideMessage");
+  const promptBtns = document.querySelectorAll("[data-astro-prompt]");
+
+  if (!overlay || !msgEl) return;
+
+  const ASTRO_REPLIES = {
+    welcome: "Hi, I'm Astro Bot! How can I help you explore Nikhil's portfolio?",
+    about: "Nikhil Bhojwani is a Product Designer based in Jaipur & Bangalore. He's currently a Product Design Intern at Webknot Technologies and a NextLeap Fellow — focused on making complex products feel effortless.",
+    work: "Nikhil's flagship case studies include MediSetu (45% faster patient booking), tickit (98% focus retention), and Paperbull (featured Medium fintech UX study). Let me take you to Selected Work!",
+    copied: "Copied! Nikhil's email is bhojwaninikhil12@gmail.com — feel free to reach out anytime."
+  };
+
+  let typeTimer = null;
+
+  function typeMessage(text) {
+    clearInterval(typeTimer);
+    msgEl.textContent = "";
+    let i = 0;
+    typeTimer = setInterval(() => {
+      msgEl.textContent += text.charAt(i);
+      i++;
+      if (i >= text.length) clearInterval(typeTimer);
+    }, 16);
+  }
+
+  function openGuide() {
+    overlay.classList.add("active");
+    overlay.setAttribute("aria-hidden", "false");
+    playPSChime(659.25);
+    typeMessage(ASTRO_REPLIES.welcome);
+  }
+
+  function closeGuide() {
+    overlay.classList.remove("active");
+    overlay.setAttribute("aria-hidden", "true");
+    clearInterval(typeTimer);
+  }
+
+  if (trigger) {
+    trigger.addEventListener("click", (e) => {
+      const rect = trigger.getBoundingClientRect();
+      spawnSymbolBurst(e.clientX || rect.left + rect.width / 2, e.clientY || rect.top + rect.height / 2);
+      openGuide();
+    });
+    trigger.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openGuide();
+      }
+    });
+  }
+
+  if (closeBtn) closeBtn.addEventListener("click", closeGuide);
+  overlay.addEventListener("click", (e) => {
+    if (e.target === overlay) closeGuide();
+  });
+
+  promptBtns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      const prompt = btn.getAttribute("data-astro-prompt");
+      playPSChime(783.99);
+      if (prompt === "copy-email") {
+        navigator.clipboard.writeText("bhojwaninikhil12@gmail.com").catch(() => {});
+        typeMessage(ASTRO_REPLIES.copied);
+        showToast("Email copied to clipboard");
+      } else if (prompt === "work") {
+        typeMessage(ASTRO_REPLIES.work);
+        setTimeout(() => {
+          const workSec = document.getElementById("work-best");
+          if (workSec) {
+            closeGuide();
+            workSec.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        }, 1600);
+      } else {
+        typeMessage(ASTRO_REPLIES[prompt] || ASTRO_REPLIES.welcome);
+      }
     });
   });
 }

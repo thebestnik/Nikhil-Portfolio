@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="ps5">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   
   <!-- SEO Optimization -->
   <title>Nikhil Bhojwani — Product Designer</title>
-  <meta name="description" content="Nikhil Bhojwani is a Product Designer crafting empathetic digital experiences with a focus on refined minimal interfaces. Currently designing clinical platforms.">
+  <meta name="description" content="Nikhil Bhojwani is a Product Designer crafting empathetic digital experiences with a focus on refined minimal interfaces. Currently designing at Webknot Technologies.">
   <meta name="keywords" content="Nikhil Bhojwani, Product Designer, UI/UX Designer, Portfolio, Design Systems, Figma, Framer, Jaipur, India">
   <meta name="author" content="Nikhil Bhojwani">
   
@@ -15,37 +15,42 @@
   <meta property="og:description" content="Crafting empathetic digital experiences with a focus on refined minimal interfaces. Explore my product design work.">
   <meta property="og:type" content="website">
   
-  <!-- Google Fonts (Bricolage Grotesque & Public Sans & Inter) -->
+  <!-- Google Fonts: Source Sans 3 (closest to PlayStation SST Light 300) + Plus Jakarta Sans + Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Public+Sans:ital,wght@0,300..900;1,300..900&family=Inter:wght@300..800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Source+Sans+3:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   
   <!-- Stylesheets -->
   <link rel="stylesheet" href="index.css">
 </head>
 <body>
 
-  <!-- Floating Navigation Header -->
-  <header class="site-header">
+  <!-- Subtle PlayStation Blue Ambient Cursor Glow -->
+  <div class="cursor-gradient-glow"></div>
+  <div class="custom-cursor"></div>
+  <div class="custom-cursor-ring"></div>
+
+  <!-- Sticky PlayStation-Inspired Navigation Header -->
+  <header class="site-header" id="siteHeader">
     <div class="container nav-container">
-      <a href="#" class="logo">/ NB</a>
+      <a href="#" class="logo" aria-label="Home">
+        <span class="ps-logo-symbols" aria-hidden="true">
+          <span class="sym-tri">△</span><span class="sym-cir">○</span><span class="sym-crs">×</span><span class="sym-sqr">□</span>
+        </span>
+      </a>
       
       <nav class="nav-menu" id="navMenu">
-        <a href="#work-best" class="nav-link">Work</a>
+        <a href="#craft" class="nav-link">Craft</a>
+        <a href="#work-best" class="nav-link">Selected Work</a>
+        <a href="#work-labs" class="nav-link">Creative Work</a>
         <a href="#about" class="nav-link">About</a>
-        <a href="#contact" class="nav-link">Contact</a>
+        <a href="#faq" class="nav-link">FAQ</a>
         <a href="https://linkedin.com/in/nikhil-bhojwani-3a5972327" target="_blank" rel="noopener" class="nav-link">LinkedIn</a>
         <a href="https://medium.com/@bhojwaninikhil12" target="_blank" rel="noopener" class="nav-link">Medium</a>
       </nav>
       
-      <div style="display: flex; align-items: center; gap: 12px;">
-        <!-- Theme Toggle Switch -->
-        <button id="themeToggle" class="theme-toggle-track" aria-label="Toggle theme">
-          <span class="theme-toggle-knob">
-            <svg class="knob-icon sun-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-            <svg class="knob-icon moon-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-          </span>
-        </button>
+      <div class="nav-actions">
+        <a href="#contact" class="btn-ps-nav">Get in touch</a>
         <button class="mobile-nav-toggle" id="mobileToggle" aria-label="Toggle mobile menu">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <line x1="3" y1="12" x2="21" y2="12"></line>
@@ -57,287 +62,250 @@
     </div>
   </header>
 
-  <!-- Hero Section -->
-  <section class="hero">
+  <!-- =======================================================================
+       CHAPTER 1: HERO SECTION (PlayStation Dark Canvas + Electric Blue Aura)
+       ======================================================================= -->
+  <section class="ps-canvas-dark hero" id="hero">
+    <!-- Atmospheric PS5 Light-Bar & Interactive PlayStation Symbols -->
+    <div class="ps-hero-aura" aria-hidden="true"></div>
+    <div class="ps-floating-shapes">
+      <button type="button" class="ps-shape shape-triangle sym-tri" data-ps-action="craft" title="△ Jump to Craft">△</button>
+      <button type="button" class="ps-shape shape-circle sym-cir" data-ps-action="cycle" title="○ Cycle Work Shelf">○</button>
+      <button type="button" class="ps-shape shape-cross sym-crs" data-ps-action="work" title="× Explore Work">×</button>
+      <button type="button" class="ps-shape shape-square sym-sqr" data-ps-action="labs" title="□ Creative Work">□</button>
+    </div>
+
     <div class="container hero-grid">
       <div class="hero-content reveal-on-load">
         <h1 class="hero-title">
-          I am <span class="hero-name-highlight">Nikhil Bhojwani</span>, a Product Designer crafting refined, minimal interfaces that just feel right.
+          Design Has <span class="ps-text-gradient">No Limits.</span>
         </h1>
+        <p class="hero-subtitle">
+          I am <strong>Nikhil Bhojwani</strong>, a Product Designer crafting refined, minimal interfaces that just feel right.
+        </p>
 
-        <div class="hero-role-pills reveal-fade" style="animation-delay: 0.4s;">
-          <span class="hero-role-pill">Product Design Intern at Webknot Technologies</span>
-          <span class="hero-role-pill">Product Design Fellow at NextLeap</span>
+        <div class="hero-role-pills reveal-fade" style="animation-delay: 0.35s;">
+          <span class="hero-role-pill">Product Design Intern · Webknot Technologies</span>
+          <span class="hero-role-pill">Product Design Fellow · NextLeap</span>
         </div>
         
-        <div class="hero-ctas reveal-fade" style="animation-delay: 0.5s;">
-          <a href="#work-best" class="btn btn-primary">
-            <span>View my work</span>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 8px;"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-          </a>
+        <div class="hero-ctas reveal-fade" style="animation-delay: 0.45s;">
+          <a href="#work-best" class="btn btn-ps-primary">Explore Selected Work</a>
+          <a href="#craft" class="btn btn-ps-outline">See Design Craft</a>
         </div>
       </div>
       
-      <!-- Animated Cartoon Mascot Visual -->
-      <div class="hero-visual reveal-fade" style="animation-delay: 0.3s;">
-        <div class="mascot-container">
-          <div class="speech-bubble" id="mascotSpeechBubble">Namaste! 🙏</div>
-          <img class="hero-mascot-img mascot-smiling" src="assets/deadpool_smiling.png" alt="Deadpool Mascot Smiling">
-          <img class="hero-mascot-img mascot-waving" src="assets/deadpool_waving.png" alt="Deadpool Mascot Waving">
-          
-          <!-- Infinite Spinning Text Seal Badge -->
-          <div class="rotating-seal">
-            <svg viewBox="0 0 100 100" width="110" height="110">
-              <path id="circlePath" d="M 50, 50 m -37, 0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0" fill="none" />
-              <text font-size="7.2" font-weight="700" fill="var(--accent)" letter-spacing="1.1">
-                <textPath href="#circlePath">
-                  • WEBKNOT TECHNOLOGIES • NEXTLEAP FELLOW • PRODUCT DESIGNER •
-                </textPath>
-              </text>
-            </svg>
+      <!-- Floating Free-Form PlayStation Astro Bot Visual -->
+      <div class="hero-visual reveal-fade" style="animation-delay: 0.25s;">
+        <div class="mascot-free-stage">
+          <div class="mascot-soft-aura" aria-hidden="true"></div>
+          <div class="mascot-container" id="heroAstroTrigger" role="button" tabindex="0" aria-label="Click Astro Bot for a guided portfolio tour">
+            <div class="speech-bubble" id="mascotSpeechBubble">Namaste! 🙏</div>
+            <img class="hero-mascot-img mascot-smiling" src="assets/ps_mascot_smiling.png" alt="PlayStation Astro Bot Smiling">
+            <img class="hero-mascot-img mascot-waving" src="assets/ps_mascot_waving.png" alt="PlayStation Astro Bot Waving">
+            
+            <!-- Subtle Interactive Prompt over Astro Bot -->
+            <div class="astro-click-pill">Click Astro for a guided tour</div>
+
+            <!-- Infinite Spinning Text Seal Badge -->
+            <div class="rotating-seal">
+              <svg viewBox="0 0 100 100" width="110" height="110">
+                <path id="circlePath" d="M 50, 50 m -37, 0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0" fill="none" />
+                <text font-size="7.2" font-weight="600" fill="#7cc4ff" letter-spacing="1.1">
+                  <textPath href="#circlePath">
+                    • WEBKNOT TECHNOLOGIES • NEXTLEAP FELLOW • PRODUCT DESIGNER •
+                  </textPath>
+                </text>
+              </svg>
+            </div>
+          </div>
+          <div class="hero-free-meta">
+            <span>EDITION: JAIPUR // BLR</span>
+            <span>·</span>
+            <span>60 FPS INTERACTION</span>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Behance NFT-Inspired Accent Section -->
-  <section class="quote-accent-section">
+  <!-- =======================================================================
+       CHAPTER 2: SHOWCASE STRIP (Light Canvas — PS5 Games Strip Inspired)
+       ======================================================================= -->
+  <section class="ps-canvas-light quote-accent-section">
+    <div class="container">
+      <div class="ps-strip-header">
+        <span class="section-label">Visual Showcase</span>
+        <p class="ps-strip-sub">Interactive products, clinical platforms &amp; motion experiments</p>
+      </div>
+    </div>
     <div class="cards-marquee-container">
-      <div class="cards-marquee-track">
-        <!-- Set 1 -->
-        <!-- Deadpool (Character) -->
-        <div class="marquee-card card-tilt-left">
-          <div class="card-speech-bubble">Hola!</div>
-          <img src="assets/deadpool_smiling.png" class="default-img" alt="Deadpool">
-          <img src="assets/deadpool_waving.png" class="waving-img" alt="Deadpool Waving">
-        </div>
-        <!-- MediSetu Patient App (Work) -->
-        <a href="https://medium.com/@bhojwaninikhil12" target="_blank" rel="noopener" class="marquee-card card-tilt-right">
-          <div class="card-speech-bubble">MediSetu App</div>
-          <img src="assets/medisetu_cover.png" class="default-img work-img" alt="MediSetu">
-          <img src="assets/medisetu_cover.png" class="waving-img work-img" alt="MediSetu">
-        </a>
-        <!-- Ironman (Character) -->
-        <div class="marquee-card card-tilt-left-steep">
-          <div class="card-speech-bubble">Bonjour!</div>
-          <img src="assets/ironman_smiling.png" class="default-img" alt="Ironman">
-          <img src="assets/ironman_waving.png" class="waving-img" alt="Ironman Waving">
-        </div>
-        <!-- Clinic Platform (Work) -->
-        <a href="https://doctor-pi-seven.vercel.app/" target="_blank" rel="noopener" class="marquee-card card-tilt-right-shallow">
-          <div class="card-speech-bubble">Clinic Site</div>
-          <img src="assets/doctor_sanjay.png" class="default-img work-img" alt="Dr. Sanjay">
-          <img src="assets/doctor_sanjay.png" class="waving-img work-img" alt="Dr. Sanjay">
-        </a>
-        <!-- Cartoon Designer (Character) -->
-        <div class="marquee-card card-tilt-left">
-          <div class="card-speech-bubble">Namaste!</div>
-          <img src="assets/cartoon_designer_mascot.png" class="default-img" alt="Designer Mascot">
-          <img src="assets/cartoon_designer_waving.png" class="waving-img" alt="Designer Waving">
-        </div>
-        <!-- Valorant Showcase (Work) -->
-        <a href="https://wages-buy-44199642.figma.site/" target="_blank" rel="noopener" class="marquee-card card-tilt-right">
-          <div class="card-speech-bubble">Valorant Showcase</div>
-          <img src="assets/valorant_cover.jpg" class="default-img work-img" alt="Valorant">
-          <img src="assets/valorant_cover.jpg" class="waving-img work-img" alt="Valorant">
-        </a>
-
-        <!-- Set 2 -->
-        <!-- Deadpool (Character) -->
-        <div class="marquee-card card-tilt-left">
-          <div class="card-speech-bubble">Ciao!</div>
-          <img src="assets/deadpool_smiling.png" class="default-img" alt="Deadpool">
-          <img src="assets/deadpool_waving.png" class="waving-img" alt="Deadpool Waving">
-        </div>
-        <!-- MediSetu Patient App (Work) -->
-        <a href="https://medium.com/@bhojwaninikhil12" target="_blank" rel="noopener" class="marquee-card card-tilt-right">
-          <div class="card-speech-bubble">MediSetu App</div>
-          <img src="assets/medisetu_cover.png" class="default-img work-img" alt="MediSetu">
-          <img src="assets/medisetu_cover.png" class="waving-img work-img" alt="MediSetu">
-        </a>
-        <!-- Ironman (Character) -->
-        <div class="marquee-card card-tilt-left-steep">
-          <div class="card-speech-bubble">Konnichiwa!</div>
-          <img src="assets/ironman_smiling.png" class="default-img" alt="Ironman">
-          <img src="assets/ironman_waving.png" class="waving-img" alt="Ironman Waving">
-        </div>
-        <!-- Clinic Platform (Work) -->
-        <a href="https://doctor-pi-seven.vercel.app/" target="_blank" rel="noopener" class="marquee-card card-tilt-right-shallow">
-          <div class="card-speech-bubble">Clinic Site</div>
-          <img src="assets/doctor_sanjay.png" class="default-img work-img" alt="Dr. Sanjay">
-          <img src="assets/doctor_sanjay.png" class="waving-img work-img" alt="Dr. Sanjay">
-        </a>
-        <!-- Cartoon Designer (Character) -->
-        <div class="marquee-card card-tilt-left">
-          <div class="card-speech-bubble">Hallo!</div>
-          <img src="assets/cartoon_designer_mascot.png" class="default-img" alt="Designer Mascot">
-          <img src="assets/cartoon_designer_waving.png" class="waving-img" alt="Designer Waving">
-        </div>
-        <!-- Valorant Showcase (Work) -->
-        <a href="https://wages-buy-44199642.figma.site/" target="_blank" rel="noopener" class="marquee-card card-tilt-right">
-          <div class="card-speech-bubble">Valorant Showcase</div>
-          <img src="assets/valorant_cover.jpg" class="default-img work-img" alt="Valorant">
-          <img src="assets/valorant_cover.jpg" class="waving-img work-img" alt="Valorant">
-        </a>
-
-        <!-- Set 3 -->
-        <!-- Deadpool (Character) -->
-        <div class="marquee-card card-tilt-left">
-          <div class="card-speech-bubble">Hola!</div>
-          <img src="assets/deadpool_smiling.png" class="default-img" alt="Deadpool">
-          <img src="assets/deadpool_waving.png" class="waving-img" alt="Deadpool Waving">
-        </div>
-        <!-- MediSetu Patient App (Work) -->
-        <a href="https://medium.com/@bhojwaninikhil12" target="_blank" rel="noopener" class="marquee-card card-tilt-right">
-          <div class="card-speech-bubble">MediSetu App</div>
-          <img src="assets/medisetu_cover.png" class="default-img work-img" alt="MediSetu">
-          <img src="assets/medisetu_cover.png" class="waving-img work-img" alt="MediSetu">
-        </a>
-        <!-- Ironman (Character) -->
-        <div class="marquee-card card-tilt-left-steep">
-          <div class="card-speech-bubble">Hey!</div>
-          <img src="assets/ironman_smiling.png" class="default-img" alt="Ironman">
-          <img src="assets/ironman_waving.png" class="waving-img" alt="Ironman Waving">
-        </div>
-        <!-- Clinic Platform (Work) -->
-        <a href="https://doctor-pi-seven.vercel.app/" target="_blank" rel="noopener" class="marquee-card card-tilt-right-shallow">
-          <div class="card-speech-bubble">Clinic Site</div>
-          <img src="assets/doctor_sanjay.png" class="default-img work-img" alt="Dr. Sanjay">
-          <img src="assets/doctor_sanjay.png" class="waving-img work-img" alt="Dr. Sanjay">
-        </a>
-        <!-- Cartoon Designer (Character) -->
-        <div class="marquee-card card-tilt-left">
-          <div class="card-speech-bubble">Namaste!</div>
-          <img src="assets/cartoon_designer_mascot.png" class="default-img" alt="Designer Mascot">
-          <img src="assets/cartoon_designer_waving.png" class="waving-img" alt="Designer Waving">
-        </div>
-        <!-- Valorant Showcase (Work) -->
-        <a href="https://wages-buy-44199642.figma.site/" target="_blank" rel="noopener" class="marquee-card card-tilt-right">
-          <div class="card-speech-bubble">Valorant Showcase</div>
-          <img src="assets/valorant_cover.jpg" class="default-img work-img" alt="Valorant">
-          <img src="assets/valorant_cover.jpg" class="waving-img work-img" alt="Valorant">
-        </a>
+      <div class="cards-marquee-track" id="projectMarqueeTrack">
+        <!-- Populated dynamically via app.js with all projects in an infinite circular loop -->
       </div>
     </div>
     <div class="quote-text-container">
-      <h2 class="quote-line black-text">CREATIVE</h2>
-      <h2 class="quote-line green-text">- CHAOTIC - DANGEROUS</h2>
-      <h2 class="quote-line black-text">THEY CANNOT BE IGNORED</h2>
+      <h2 class="quote-line dark-text">INTUITIVE</h2>
+      <h2 class="quote-line blue-text">— ENGINEERED — HUMAN</h2>
+      <h2 class="quote-line dark-text">BUILT TO BE FELT</h2>
     </div>
   </section>
 
-  <!-- Design Craft & Approach -->
-  <section class="section-padding capabilities-section" id="craft" style="border-top: 1px solid var(--border)">
+  <!-- =======================================================================
+       CHAPTER 3: DESIGN CRAFT (Dark Canvas — DualSense Feature Carousel)
+       ======================================================================= -->
+  <section class="ps-canvas-dark section-padding capabilities-section" id="craft">
     <div class="container">
       <div class="craft-header-flex">
         <div>
-          <span class="section-label">Approach</span>
-          <h2 class="section-title-large">How I Think, Design &amp; Build</h2>
-          <p class="section-desc-subtle">I focus on making products simple to understand, consistent across screens, and pleasant to use every day.</p>
+          <span class="section-label">Core Pillars &amp; Craft</span>
+          <h2 class="section-title-large">Heighten Your Senses</h2>
+          <p class="section-desc-subtle">Treating design as an engineering discipline: zero-friction UX, scalable systems, and obsessive micro-interactions.</p>
+        </div>
+        <div class="ps-carousel-controls">
+          <button class="ps-carousel-btn" id="craftPrevBtn" aria-label="Previous pillar">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <button class="ps-carousel-btn" id="craftNextBtn" aria-label="Next pillar">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
         </div>
       </div>
 
-      <!-- Clean 2x2 Framer-Style Principles Grid -->
-      <div class="craft-grid">
-        <div class="craft-item">
-          <div class="craft-item-icon">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
-          </div>
-          <h3 class="craft-item-title">Clarity First</h3>
-          <p class="craft-item-desc">No clutter or confusing steps — just clean flows that make sense on the first try, whether someone is booking a doctor or tracking daily tasks.</p>
+      <!-- DualSense-Inspired Interactive Feature Spotlight + Selector -->
+      <div class="ps-dualsense-showcase">
+        <div class="ps-dualsense-tabs" role="tablist">
+          <button class="ps-feature-tab active" data-index="0" role="tab" aria-selected="true">
+            <span class="ps-tab-num">01</span>
+            <span class="ps-tab-info">
+              <strong>Make it Simple</strong>
+              <small>Easy to Use</small>
+            </span>
+          </button>
+          <button class="ps-feature-tab" data-index="1" role="tab" aria-selected="false">
+            <span class="ps-tab-num">02</span>
+            <span class="ps-tab-info">
+              <strong>Build Design Systems</strong>
+              <small>Consistent</small>
+            </span>
+          </button>
+          <button class="ps-feature-tab" data-index="2" role="tab" aria-selected="false">
+            <span class="ps-tab-num">03</span>
+            <span class="ps-tab-info">
+              <strong>Small Details, Big Impact</strong>
+              <small>Feels Alive</small>
+            </span>
+          </button>
+          <button class="ps-feature-tab" data-index="3" role="tab" aria-selected="false">
+            <span class="ps-tab-num">04</span>
+            <span class="ps-tab-info">
+              <strong>Design That Moves Numbers</strong>
+              <small>Results-Driven</small>
+            </span>
+          </button>
         </div>
 
-        <div class="craft-item">
-          <div class="craft-item-icon">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+        <div class="ps-dualsense-stage" id="craftSpotlightStage">
+          <div class="ps-stage-glow"></div>
+          <div class="ps-stage-content">
+            <div class="ps-stage-top">
+              <span class="ps-stage-badge" id="stageBadge">⚡ Easy to Use</span>
+              <div class="ps-stage-metric" id="stageMetric"><strong>-60%</strong> Drop-offs</div>
+            </div>
+            <h3 class="ps-stage-title" id="stageTitle">Make it Simple</h3>
+            <p class="ps-stage-desc" id="stageDesc">No confusion, no dead ends — just flows that work the first time, every time.</p>
+            <div class="ps-stage-insight-box">
+              <span class="ps-insight-label">FIELD PROOF</span>
+              <p id="stageInsight">At MediSetu, turned a 6-step booking process into 2 taps. Users loved it.</p>
+            </div>
           </div>
-          <h3 class="craft-item-title">Structured Systems</h3>
-          <p class="craft-item-desc">Reusable Figma components, clear typography scales, and tokenized spacing so designs translate smoothly into production code.</p>
-        </div>
-
-        <div class="craft-item">
-          <div class="craft-item-icon">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
+          <div class="ps-stage-dots" id="craftDots">
+            <span class="ps-dot active" data-index="0"></span>
+            <span class="ps-dot" data-index="1"></span>
+            <span class="ps-dot" data-index="2"></span>
+            <span class="ps-dot" data-index="3"></span>
           </div>
-          <h3 class="craft-item-title">Thoughtful Motion</h3>
-          <p class="craft-item-desc">Subtle hovers, smooth transitions, and responsive feedback that give a product warmth and polish without getting in the way.</p>
-        </div>
-
-        <div class="craft-item">
-          <div class="craft-item-icon">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20h20"/><path d="M5 20V10l5-5 4 4 5-6v17"/></svg>
-          </div>
-          <h3 class="craft-item-title">Purposeful Outcomes</h3>
-          <p class="craft-item-desc">Every layout choice starts with the user problem and business goal — balancing visual craft with real usability.</p>
         </div>
       </div>
 
       <!-- Quick Capabilities Chips -->
-      <div class="capabilities-grid" style="margin-top: 32px;">
+      <div class="capabilities-grid" style="margin-top: 40px;">
         <div class="capability-item">UX Discovery &amp; Strategy</div>
         <div class="capability-item">Figma Variables &amp; Tokens</div>
-        <div class="capability-item">Design Systems</div>
+        <div class="capability-item">Design Systems Architecture</div>
         <div class="capability-item">Interaction Prototyping</div>
-        <div class="capability-item">HTML / CSS / JS</div>
-        <div class="capability-item">User Research &amp; Audits</div>
-        <div class="capability-item">Fintech &amp; HealthTech UX</div>
-        <div class="capability-item">Responsive Web &amp; Mobile</div>
+        <div class="capability-item">Frontend Development (HTML/CSS/JS)</div>
+        <div class="capability-item">User Research &amp; Heuristic Audits</div>
+        <div class="capability-item">Fintech &amp; HealthTech Product UX</div>
+        <div class="capability-item">Responsive Web &amp; Mobile Design</div>
       </div>
     </div>
   </section>
 
-  <!-- Work Section 1: Best Works (Split Layout) -->
-  <section class="split-section" id="work-best">
-    <div class="container split-container">
-      <!-- Left Sidebar (Sticky) -->
-      <div class="split-sidebar">
-        <div class="work-sidebar-header">
+  <!-- =======================================================================
+       CHAPTER 4: SELECTED WORK (Light Canvas — Anushka-Inspired Work Shelf)
+       ======================================================================= -->
+  <section class="ps-canvas-light section-padding work-shelf-section" id="work-best">
+    <div class="container">
+      <header class="ps-shelf-header">
+        <div>
           <span class="section-label">01 // Selected Work</span>
-          <span class="work-all-label">All Projects</span>
+          <h2 class="section-title-large">Products I've designed &amp; shipped.</h2>
         </div>
-        <h2 class="split-sidebar-title">Crafted with Purpose</h2>
-        <p class="split-sidebar-desc">Translating complex systems into human-centric interfaces. A curated showcase of production design systems, interactive prototypes, and UX case studies.</p>
-      </div>
-      <!-- Right Content (Scrollable Grid) -->
-      <div class="split-content" id="bestWorksGrid">
-        <!-- Rendered dynamically via app.js -->
+      </header>
+
+      <!-- Horizontal Interactive Shelf (Rendered dynamically via app.js) -->
+      <div class="ps-shelf" data-shelf>
+        <ol class="ps-shelf-list" id="workShelfList">
+          <!-- Populated by app.js from projects.js -->
+        </ol>
       </div>
     </div>
   </section>
 
-  <!-- Work Section 2: Labs / Creative Projects (Split Layout) -->
-  <section class="split-section" id="work-labs" style="border-top: 1px solid var(--border)">
-    <div class="container split-container">
-      <!-- Left Sidebar (Sticky) -->
-      <div class="split-sidebar">
-        <span class="section-label">02 // NB Labs</span>
-        <h2 class="split-sidebar-title">Say hi to my brain child!</h2>
-        <p class="split-sidebar-desc">A space for creative exploration, merging frontend technology, interactive canvas workflows, custom animations, and clean, modular interfaces.</p>
-      </div>
-      <!-- Right Content (Scrollable Grid) -->
-      <div class="split-content" id="labsGrid">
-        <!-- Rendered dynamically via app.js -->
+  <!-- =======================================================================
+       CHAPTER 5: CREATIVE & FRONTEND WORK (Dark Canvas — Interactive Work Shelf)
+       ======================================================================= -->
+  <section class="ps-canvas-dark section-padding work-shelf-section" id="work-labs">
+    <div class="container">
+      <header class="ps-shelf-header">
+        <div>
+          <span class="section-label">02 // Creative &amp; Frontend Work</span>
+          <h2 class="section-title-large">Interactive Builds &amp; Visual Explorations.</h2>
+        </div>
+      </header>
+
+      <!-- Horizontal Interactive Shelf (Rendered dynamically via app.js) -->
+      <div class="ps-shelf ps-shelf-dark" data-shelf>
+        <ol class="ps-shelf-list" id="labsShelfList">
+          <!-- Populated by app.js from projects.js -->
+        </ol>
       </div>
     </div>
   </section>
 
-  <!-- About Section (Split Layout) -->
-  <section class="split-section" id="about" style="border-top: 1px solid var(--border)">
+  <!-- =======================================================================
+       CHAPTER 6: ABOUT & ARCHITECTURE (Light Canvas)
+       ======================================================================= -->
+  <section class="ps-canvas-light split-section" id="about">
     <div class="container split-container">
-      <!-- Left Sidebar (Sticky Profile Photo) -->
+      <!-- Left Sidebar (Sticky Side-by-Side Portrait & Ghibli Edition) -->
       <div class="split-sidebar">
-        <div class="about-photo-wrapper">
-          <div class="about-photo-swap">
-            <img class="about-photo photo-normal" src="https://nikhil-bhojwani-portfolio-1067926082825.asia-southeast1.run.app/assets/regenerated_image_1778444778856-AO2qKUTk.jpg" alt="Nikhil Bhojwani Profile Photo">
-            <img class="about-photo photo-ghibli" src="assets/nikhil_ghibli.jpg" alt="Nikhil — Ghibli Illustration">
+        <div class="about-photos-pair">
+          <div class="about-photo-card about-photo-real">
+            <img class="about-photo" src="https://nikhil-bhojwani-portfolio-1067926082825.asia-southeast1.run.app/assets/regenerated_image_1778444778856-AO2qKUTk.jpg" alt="Nikhil Bhojwani Profile Photo">
+            <span class="about-photo-tag">Portrait</span>
+          </div>
+          <div class="about-photo-card about-photo-ghibli">
+            <img class="about-photo" src="assets/nikhil_ghibli.jpg" alt="Nikhil — Ghibli Illustration">
+            <span class="about-photo-tag">Ghibli Edition ✨</span>
           </div>
         </div>
       </div>
       <!-- Right Column: Personal Narrative -->
       <div class="split-content-flow">
         <span class="section-label">03 // About</span>
-        <h2 class="section-title-large" style="margin-top: 8px;">Beyond Pixels & Codes</h2>
+        <h2 class="section-title-large" style="margin-top: 8px;">Beyond Pixels &amp; Codes</h2>
         <div class="about-narrative-wrapper">
           <p>I design digital products with a single conviction: simplicity is the highest sophistication. Operating at the intersection of complex logic and visual harmony, I craft interfaces that feel intuitive, human, and responsive. I focus on translating intricate user requirements into clean grid hierarchies, intentional typography, and micro-animations that deliver high-delight outcomes.</p>
           <p>Currently, I am working as a <strong>Product Design Intern at Webknot Technologies</strong> (Bangalore), engineering digital product workflows, design systems, and user-centric interfaces. Simultaneously, I am enrolled in <strong>NextLeap's Product Design Course</strong>, deepening my expertise in product strategy, UX research frameworks, business metrics, and interaction architecture.</p>
@@ -386,14 +354,14 @@
           </div>
         </div>
 
-        <h3 class="timeline-section-title" style="margin-top: 48px;">Education & Fellowships</h3>
+        <h3 class="timeline-section-title" style="margin-top: 48px;">Education &amp; Fellowships</h3>
         <div class="timeline">
           <div class="timeline-item">
             <div class="timeline-meta">
               <span>PRODUCT DESIGN FELLOWSHIP</span>
               <span>2026 — PRESENT</span>
             </div>
-            <h4 class="timeline-title">Product Design Course & Fellow</h4>
+            <h4 class="timeline-title">Product Design Course &amp; Fellow</h4>
             <div class="timeline-subtitle">NextLeap</div>
             <p class="timeline-desc">Advanced cohort training covering UX research frameworks, product metrics, information architecture, and product strategy.</p>
           </div>
@@ -412,8 +380,10 @@
     </div>
   </section>
 
-  <!-- FAQ Section (Split Layout) -->
-  <section class="split-section" id="faq" style="border-top: 1px solid var(--border)">
+  <!-- =======================================================================
+       CHAPTER 7: FAQ (Dark Canvas)
+       ======================================================================= -->
+  <section class="ps-canvas-dark split-section" id="faq">
     <div class="container split-container">
       <!-- Left Sidebar (Sticky) -->
       <div class="split-sidebar">
@@ -468,13 +438,15 @@
     </div>
   </section>
 
-  <!-- Contact & Footer Section (Pastel Card Style) -->
-  <section class="section-padding contact-section" id="contact" style="border-top: 1px solid var(--border)">
+  <!-- =======================================================================
+       CHAPTER 8: CONTACT + PLAYSTATION BLUE FOOTER ANCHOR
+       ======================================================================= -->
+  <section class="ps-canvas-blue contact-section" id="contact">
     <div class="container">
-      <div class="contact-card-pastel">
-        <span class="section-label">05 // Contact</span>
-        <h2 class="contact-card-title">Say hi to me!</h2>
-        <p class="contact-card-subtitle">Get in Touch</p>
+      <div class="ps-contact-panel">
+        <span class="ps-contact-label">05 // CONNECT</span>
+        <h2 class="contact-card-title">Ready to build something extraordinary?</h2>
+        <p class="contact-card-subtitle">Let's collaborate on your next product, design system, or interactive experience.</p>
         
         <div class="contact-details-row">
           <div class="contact-item">
@@ -494,23 +466,31 @@
             <span class="contact-val">Jaipur, Rajasthan (UTC +5:30)</span>
           </div>
         </div>
-        
-
       </div>
+
+      <!-- PlayStation Blue Footer Grid -->
+      <footer class="ps-footer">
+        <div class="ps-footer-top">
+          <div class="ps-footer-brand">
+            <span class="ps-footer-symbols">△ ○ × □</span>
+            <span class="ps-footer-name">Nikhil Bhojwani</span>
+          </div>
+          <div class="ps-footer-links">
+            <a href="#craft">Craft</a>
+            <a href="#work-best">Selected Work</a>
+            <a href="#work-labs">Creative Work</a>
+            <a href="#about">About</a>
+            <a href="https://linkedin.com/in/nikhil-bhojwani-3a5972327" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="https://medium.com/@bhojwaninikhil12" target="_blank" rel="noopener">Medium</a>
+          </div>
+        </div>
+        <div class="ps-footer-bottom">
+          <p>© 2026 Nikhil Bhojwani. Inspired by PlayStation 5 design language.</p>
+          <span class="ps-locale-badge">India (English)</span>
+        </div>
+      </footer>
     </div>
   </section>
-
-  <!-- Site Footer Credits -->
-  <footer class="site-footer">
-    <div class="container footer-container">
-      <p>© 2026 Nikhil Bhojwani — Jaipur, India</p>
-      
-      <div class="footer-socials">
-        <a href="https://linkedin.com/in/nikhil-bhojwani-3a5972327" target="_blank" rel="noopener" class="footer-social-link">LinkedIn</a>
-        <a href="https://medium.com/@bhojwaninikhil12" target="_blank" rel="noopener" class="footer-social-link">Medium</a>
-      </div>
-    </div>
-  </footer>
 
   <!-- Interactive Case Study Drawer Modal -->
   <div class="modal-overlay" id="projectModal" onclick="if(event.target === this) closeProjectModal();">
@@ -524,9 +504,7 @@
       <div class="modal-body">
         <span class="modal-header-meta">01 // CASE STUDY</span>
         <h3 class="modal-title">MediSetu Patient App</h3>
-        <div class="modal-tags">
-          <!-- Tags go here -->
-        </div>
+        <div class="modal-tags"></div>
         
         <div class="modal-meta-grid">
           <div class="modal-meta-item">
@@ -543,22 +521,59 @@
           </div>
         </div>
         
-        <div class="modal-desc-content">
-          <!-- Description paragraphs go here -->
-        </div>
+        <div class="modal-desc-content"></div>
         
-        <!-- Elegant interactive digital mockup placeholder (visual elements) -->
         <div class="modal-iframe-wrapper">
           <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
             <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 9.75l4.5 4.5m0-4.5l-4.5 4.5M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
           </svg>
           <div>
             <h6>Interactive Prototype Loaded</h6>
-            <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 4px;">Double-click container or scroll to view mockups</p>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 4px;">Explore the full case study details and links above</p>
           </div>
         </div>
       </div>
     </div>
+  </div>
+
+  <!-- Astro Bot Center-Stage Interactive Guide Overlay -->
+  <div class="astro-guide-overlay" id="astroGuideOverlay" aria-hidden="true">
+    <div class="astro-guide-card" role="dialog" aria-labelledby="astroGuideTitle">
+      <button type="button" class="astro-guide-close" id="astroGuideClose" aria-label="Close Astro Bot">×</button>
+      
+      <div class="astro-guide-avatar-wrap">
+        <div class="astro-guide-glow"></div>
+        <img src="assets/ps_mascot_waving.png" alt="Astro Bot" class="astro-guide-avatar">
+      </div>
+
+      <h3 class="astro-guide-title" id="astroGuideTitle">Hi, I'm Astro Bot</h3>
+      
+      <div class="astro-guide-message" id="astroGuideMessage">
+        Hi, I'm Astro Bot! How can I help you explore Nikhil's portfolio?
+      </div>
+
+      <div class="astro-guide-actions" id="astroGuideActions">
+        <button type="button" class="btn btn-ps-primary astro-action-btn" data-astro-prompt="work">Show his best work</button>
+        <button type="button" class="astro-chip-btn" data-astro-prompt="about">Tell me about Nikhil</button>
+        <button type="button" class="astro-chip-btn" data-astro-prompt="copy-email">Copy email</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating PlayStation Interactive Symbol Controller Dock -->
+  <div class="ps-controller-dock" aria-label="PlayStation Quick Controls">
+    <button type="button" class="ps-ctrl-btn sym-tri" data-ps-action="craft" title="△ Design Craft">
+      <span>△</span>
+    </button>
+    <button type="button" class="ps-ctrl-btn sym-cir" data-ps-action="cycle" title="○ Cycle Work Shelf">
+      <span>○</span>
+    </button>
+    <button type="button" class="ps-ctrl-btn sym-crs" data-ps-action="work" title="× Selected Work">
+      <span>×</span>
+    </button>
+    <button type="button" class="ps-ctrl-btn sym-sqr" data-ps-action="labs" title="□ Creative Work">
+      <span>□</span>
+    </button>
   </div>
 
   <!-- Interactive Feedback Toast -->
