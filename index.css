@@ -1889,7 +1889,7 @@ body.cursor-view .custom-cursor-ring {
 .ps-shelf-list {
   display: flex;
   list-style: none;
-  min-height: 520px;
+  height: 560px;
   width: 100%;
 }
 
@@ -1897,8 +1897,8 @@ body.cursor-view .custom-cursor-ring {
   display: flex;
   flex: 0 0 78px;
   min-width: 78px;
-  border-right: 1px solid rgba(15, 23, 42, 0.09);
-  background: #f8f9fb;
+  border-right: 1px solid var(--light-border);
+  background: var(--light-surface);
   transition: flex 0.55s var(--ease-ps), background 0.3s ease;
   overflow: hidden;
 }
@@ -1910,7 +1910,7 @@ body.cursor-view .custom-cursor-ring {
 .ps-shelf-item.is-open {
   flex: 1 1 0%;
   min-width: 0;
-  background: #ffffff;
+  background: var(--light-card);
 }
 
 .ps-shelf-spine {
@@ -1972,6 +1972,7 @@ body.cursor-view .custom-cursor-ring {
 .ps-shelf-panel {
   flex: 1 1 0%;
   min-width: 0;
+  height: 100%;
   display: block;
   padding: 0;
   opacity: 0;
@@ -1994,6 +1995,7 @@ body.cursor-view .custom-cursor-ring {
 .ps-shelf-cover-card {
   position: relative;
   width: 100%;
+  height: 100%;
   border-radius: 16px;
   overflow: hidden;
   background: var(--light-card);
@@ -2012,6 +2014,8 @@ body.cursor-view .custom-cursor-ring {
 
 .ps-shelf-cover-frame {
   width: 100%;
+  height: 320px;
+  flex-shrink: 0;
   background: #F2E9D8;
   display: flex;
   align-items: center;
@@ -2025,8 +2029,7 @@ body.cursor-view .custom-cursor-ring {
 
 .ps-shelf-cover-media {
   width: 100%;
-  height: auto;
-  max-height: 400px;
+  height: 100%;
   object-fit: contain;
   display: block;
   transition: transform 0.55s var(--ease-ps);
@@ -2037,8 +2040,15 @@ body.cursor-view .custom-cursor-ring {
 }
 
 .ps-shelf-cover-body {
-  padding: 24px 28px 26px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 20px 26px 22px;
   color: var(--light-text);
+}
+
+.ps-shelf-cover-body .ps-shelf-actions {
+  margin-top: auto;
 }
 
 .ps-shelf-dark .ps-shelf-cover-body {
@@ -2202,6 +2212,7 @@ body.cursor-view .custom-cursor-ring {
 @media (max-width: 960px) {
   .ps-shelf-list {
     flex-direction: column;
+    height: auto;
     min-height: auto;
   }
 
@@ -2212,7 +2223,7 @@ body.cursor-view .custom-cursor-ring {
     width: 100%;
     flex-direction: column;
     border-right: none;
-    border-bottom: 1px solid rgba(15, 23, 42, 0.1);
+    border-bottom: 1px solid var(--light-border);
   }
 
   .ps-shelf-spine {
@@ -2235,6 +2246,7 @@ body.cursor-view .custom-cursor-ring {
   .ps-shelf-panel {
     flex: none;
     width: 100%;
+    height: auto;
     max-height: 0;
     padding: 0 16px;
     transform: translateY(8px);
@@ -2247,7 +2259,12 @@ body.cursor-view .custom-cursor-ring {
   }
 
   .ps-shelf-cover-card {
+    height: auto;
     min-height: auto;
+  }
+
+  .ps-shelf-cover-frame {
+    height: 240px;
   }
 
   .ps-shelf-cover-body {
