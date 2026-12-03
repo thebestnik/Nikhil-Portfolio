@@ -1994,76 +1994,94 @@ body.cursor-view .custom-cursor-ring {
 .ps-shelf-cover-card {
   position: relative;
   width: 100%;
-  height: 100%;
-  min-height: 410px;
   border-radius: 16px;
   overflow: hidden;
-  background: #161412;
+  background: var(--light-card);
+  border: 1px solid var(--light-border);
   cursor: pointer;
   display: flex;
-  align-items: flex-end;
-  box-shadow: 0 14px 34px rgba(27, 24, 21, 0.14);
+  flex-direction: column;
+  box-shadow: 0 10px 28px rgba(27, 24, 21, 0.08);
+}
+
+.ps-shelf-dark .ps-shelf-cover-card {
+  background: var(--dark-surface);
+  border-color: var(--dark-border);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.3);
+}
+
+.ps-shelf-cover-frame {
+  width: 100%;
+  background: #F2E9D8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.ps-shelf-dark .ps-shelf-cover-frame {
+  background: #141210;
 }
 
 .ps-shelf-cover-media {
-  position: absolute;
-  inset: 0;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.65s var(--ease-ps);
+  height: auto;
+  max-height: 400px;
+  object-fit: contain;
+  display: block;
+  transition: transform 0.55s var(--ease-ps);
 }
 
 .ps-shelf-cover-card:hover .ps-shelf-cover-media {
-  transform: scale(1.03);
+  transform: scale(1.015);
 }
 
-.ps-shelf-cover-scrim {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(16, 14, 12, 0.06) 0%,
-    rgba(16, 14, 12, 0.35) 38%,
-    rgba(16, 14, 12, 0.88) 78%,
-    rgba(16, 14, 12, 0.96) 100%
-  );
-  pointer-events: none;
+.ps-shelf-cover-body {
+  padding: 24px 28px 26px;
+  color: var(--light-text);
 }
 
-.ps-shelf-cover-overlay {
-  position: relative;
-  z-index: 2;
-  width: 100%;
-  padding: 36px 36px 32px;
-  color: #FAF4E8;
+.ps-shelf-dark .ps-shelf-cover-body {
+  color: var(--dark-text);
 }
 
 .ps-shelf-cover-context {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-size: 0.84rem;
+  font-size: 0.82rem;
   font-weight: 600;
+  color: var(--ps-blue);
+  margin-bottom: 6px;
+}
+
+.ps-shelf-dark .ps-shelf-cover-context {
   color: #7cc4ff;
-  margin-bottom: 8px;
 }
 
 .ps-shelf-cover-title {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: clamp(1.75rem, 2.6vw, 2.35rem);
+  font-size: clamp(1.5rem, 2.2vw, 2rem);
   line-height: 1.15;
-  color: #FAF4E8;
-  margin-bottom: 10px;
+  color: var(--light-text);
+  margin-bottom: 8px;
+}
+
+.ps-shelf-dark .ps-shelf-cover-title {
+  color: var(--dark-text);
 }
 
 .ps-shelf-cover-desc {
-  font-size: 0.98rem;
-  color: rgba(250, 244, 232, 0.86);
+  font-size: 0.96rem;
+  color: var(--light-muted);
   line-height: 1.55;
-  max-width: 620px;
-  margin-bottom: 22px;
+  max-width: 680px;
+  margin-bottom: 20px;
+}
+
+.ps-shelf-dark .ps-shelf-cover-desc {
+  color: var(--dark-muted);
 }
 
 .ps-shelf-cover-btn-outline {
@@ -2072,19 +2090,30 @@ body.cursor-view .custom-cursor-ring {
   gap: 8px;
   padding: 12px 22px;
   border-radius: var(--radius-pill);
-  border: 1px solid rgba(250, 244, 232, 0.32);
-  color: #FAF4E8;
+  border: 1px solid var(--light-border);
+  color: var(--light-text);
   font-size: 0.9rem;
   font-weight: 600;
-  background: rgba(22, 20, 18, 0.45);
-  backdrop-filter: blur(8px);
+  background: transparent;
   cursor: pointer;
   transition: all 0.25s ease;
 }
 
 .ps-shelf-cover-btn-outline:hover {
-  border-color: #FAF4E8;
-  background: rgba(250, 244, 232, 0.16);
+  border-color: var(--ps-blue);
+  color: var(--ps-blue);
+  background: rgba(0, 112, 209, 0.05);
+}
+
+.ps-shelf-dark .ps-shelf-cover-btn-outline {
+  border-color: rgba(250, 244, 232, 0.24);
+  color: var(--dark-text);
+}
+
+.ps-shelf-dark .ps-shelf-cover-btn-outline:hover {
+  border-color: #7cc4ff;
+  color: #7cc4ff;
+  background: rgba(124, 196, 255, 0.08);
 }
 
 .ps-shelf-context {
@@ -2218,11 +2247,11 @@ body.cursor-view .custom-cursor-ring {
   }
 
   .ps-shelf-cover-card {
-    min-height: 360px;
+    min-height: auto;
   }
 
-  .ps-shelf-cover-overlay {
-    padding: 24px 20px 22px;
+  .ps-shelf-cover-body {
+    padding: 20px;
   }
 }
 
