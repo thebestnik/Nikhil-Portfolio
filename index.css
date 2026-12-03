@@ -910,15 +910,15 @@ body.cursor-view .custom-cursor-ring {
 }
 
 .ps-feature-tab:hover {
-  background: rgba(0, 112, 209, 0.08);
-  border-color: rgba(0, 153, 255, 0.35);
+  background: rgba(250, 244, 232, 0.05);
+  border-color: rgba(250, 244, 232, 0.22);
 }
 
 .ps-feature-tab.active {
-  background: linear-gradient(90deg, rgba(0, 112, 209, 0.22), rgba(0, 112, 209, 0.06));
-  border-color: var(--ps-blue-bright);
-  color: #ffffff;
-  box-shadow: 0 10px 30px rgba(0, 112, 209, 0.2);
+  background: var(--dark-card);
+  border-color: rgba(250, 244, 232, 0.32);
+  color: var(--dark-text);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
 }
 
 .ps-tab-num {
@@ -946,26 +946,19 @@ body.cursor-view .custom-cursor-ring {
 
 .ps-dualsense-stage {
   position: relative;
-  background: linear-gradient(145deg, #101625, #0a0e18);
-  border: 1px solid rgba(0, 153, 255, 0.25);
+  background: var(--dark-surface);
+  border: 1px solid var(--dark-border);
   border-radius: 20px;
   padding: 40px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   overflow: hidden;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.24);
 }
 
 .ps-stage-glow {
-  position: absolute;
-  top: -60px;
-  right: -60px;
-  width: 240px;
-  height: 240px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(0, 153, 255, 0.25), transparent 70%);
-  pointer-events: none;
+  display: none;
 }
 
 .ps-stage-top {
@@ -1980,11 +1973,8 @@ body.cursor-view .custom-cursor-ring {
 .ps-shelf-panel {
   flex: 1 1 0%;
   min-width: 0;
-  display: grid;
-  grid-template-columns: 1fr 1.05fr;
-  gap: 36px;
+  display: block;
   padding: 0;
-  align-items: center;
   opacity: 0;
   transform: translateX(16px);
   overflow: hidden;
@@ -1996,10 +1986,106 @@ body.cursor-view .custom-cursor-ring {
 }
 
 .ps-shelf-item.is-open .ps-shelf-panel {
-  padding: 40px;
+  padding: 20px;
   opacity: 1;
   transform: translateX(0);
   pointer-events: auto;
+}
+
+.ps-shelf-cover-card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 410px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #161412;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-end;
+  box-shadow: 0 14px 34px rgba(27, 24, 21, 0.14);
+}
+
+.ps-shelf-cover-media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.65s var(--ease-ps);
+}
+
+.ps-shelf-cover-card:hover .ps-shelf-cover-media {
+  transform: scale(1.03);
+}
+
+.ps-shelf-cover-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(16, 14, 12, 0.06) 0%,
+    rgba(16, 14, 12, 0.35) 38%,
+    rgba(16, 14, 12, 0.88) 78%,
+    rgba(16, 14, 12, 0.96) 100%
+  );
+  pointer-events: none;
+}
+
+.ps-shelf-cover-overlay {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding: 36px 36px 32px;
+  color: #FAF4E8;
+}
+
+.ps-shelf-cover-context {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #7cc4ff;
+  margin-bottom: 8px;
+}
+
+.ps-shelf-cover-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.75rem, 2.6vw, 2.35rem);
+  line-height: 1.15;
+  color: #FAF4E8;
+  margin-bottom: 10px;
+}
+
+.ps-shelf-cover-desc {
+  font-size: 0.98rem;
+  color: rgba(250, 244, 232, 0.86);
+  line-height: 1.55;
+  max-width: 620px;
+  margin-bottom: 22px;
+}
+
+.ps-shelf-cover-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(250, 244, 232, 0.32);
+  color: #FAF4E8;
+  font-size: 0.9rem;
+  font-weight: 600;
+  background: rgba(22, 20, 18, 0.45);
+  backdrop-filter: blur(8px);
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.ps-shelf-cover-btn-outline:hover {
+  border-color: #FAF4E8;
+  background: rgba(250, 244, 232, 0.16);
 }
 
 .ps-shelf-context {
@@ -2121,17 +2207,23 @@ body.cursor-view .custom-cursor-ring {
   .ps-shelf-panel {
     flex: none;
     width: 100%;
-    grid-template-columns: 1fr;
-    gap: 20px;
     max-height: 0;
-    padding: 0 20px;
+    padding: 0 16px;
     transform: translateY(8px);
   }
 
   .ps-shelf-item.is-open .ps-shelf-panel {
     max-height: 1400px;
-    padding: 20px;
+    padding: 16px;
     transform: translateY(0);
+  }
+
+  .ps-shelf-cover-card {
+    min-height: 360px;
+  }
+
+  .ps-shelf-cover-overlay {
+    padding: 24px 20px 22px;
   }
 }
 
