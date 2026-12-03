@@ -1272,34 +1272,20 @@ body.cursor-view .custom-cursor-ring {
 /* Side-by-Side Portrait & Ghibli Edition with Smooth Hover Reveal */
 .about-photos-pair {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr;
   gap: 14px;
   align-items: stretch;
 }
 
 .about-photo-card {
   position: relative;
-  border-radius: 18px;
+  border-radius: 20px;
   overflow: hidden;
   aspect-ratio: 3 / 4;
+  width: 100%;
   border: 1px solid var(--light-border);
   box-shadow: 0 14px 32px rgba(15, 23, 42, 0.1);
-  transition: transform 0.45s var(--ease-ps), box-shadow 0.45s ease, filter 0.45s ease, opacity 0.45s ease;
-}
-
-.about-photo-ghibli {
-  opacity: 0.72;
-  filter: saturate(0.85);
-  transform: translateY(6px);
-}
-
-.about-photos-pair:hover .about-photo-ghibli,
-.about-photo-ghibli:hover {
-  opacity: 1;
-  filter: saturate(1.1);
-  transform: translateY(-4px) scale(1.03);
-  border-color: var(--ps-blue);
-  box-shadow: 0 22px 44px rgba(0, 112, 209, 0.25);
+  transition: transform 0.45s var(--ease-ps), box-shadow 0.45s ease;
 }
 
 .about-photo {
