@@ -1896,7 +1896,7 @@ body.cursor-view .custom-cursor-ring {
 .ps-shelf-list {
   display: flex;
   list-style: none;
-  min-height: 520px;
+  min-height: 440px;
   width: 100%;
 }
 
@@ -2063,19 +2063,27 @@ body.cursor-view .custom-cursor-ring {
 
 .ps-shelf-media {
   position: relative;
+  width: 100%;
   border-radius: 16px;
   overflow: hidden;
-  background: #0a0d14;
-  aspect-ratio: 16 / 11;
-  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.14);
+  background: #f4f6f9;
+  aspect-ratio: 16 / 10;
+  box-shadow: 0 14px 36px rgba(15, 23, 42, 0.1);
   border: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.ps-shelf-dark .ps-shelf-media {
+  background: #0a0e18;
+  border-color: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
 }
 
 .ps-shelf-media img,
 .ps-shelf-media video {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+  display: block;
   transition: transform 0.55s var(--ease-ps);
 }
 
@@ -2129,8 +2137,23 @@ body.cursor-view .custom-cursor-ring {
 
   .ps-shelf-item.is-open .ps-shelf-panel {
     max-height: 1400px;
-    padding: 20px;
+    padding: 18px;
     transform: translateY(0);
+  }
+
+  .ps-shelf-media {
+    order: -1;
+    aspect-ratio: 16 / 10;
+    border-radius: 12px;
+  }
+
+  .ps-shelf-title {
+    font-size: 1.55rem;
+  }
+
+  .ps-shelf-desc {
+    font-size: 0.94rem;
+    margin-bottom: 16px;
   }
 }
 
