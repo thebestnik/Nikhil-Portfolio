@@ -830,7 +830,7 @@ function initCraftCards() {
       dot.classList.toggle("active", i === currentIndex);
     });
 
-    stageBadge.textContent = data.badge;
+    if (stageBadge) stageBadge.textContent = data.badge;
     stageMetric.innerHTML = `<strong>${data.metricNum}</strong> ${data.metricLabel}`;
     stageTitle.textContent = data.title;
     stageDesc.textContent = data.desc;
