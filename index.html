@@ -25,15 +25,6 @@
 </head>
 <body>
 
-  <!-- Background Glow Accents -->
-  <div class="ambient-glow ambient-glow-1"></div>
-  <div class="ambient-glow ambient-glow-2"></div>
-  <div class="cursor-gradient-glow"></div>
-
-  <!-- Custom Trailing Cursor Rings -->
-  <div class="custom-cursor"></div>
-  <div class="custom-cursor-ring"></div>
-
   <!-- Floating Navigation Header -->
   <header class="site-header">
     <div class="container nav-container">
@@ -71,7 +62,7 @@
     <div class="container hero-grid">
       <div class="hero-content reveal-on-load">
         <h1 class="hero-title">
-          I am <span class="text-accent-glow">Nikhil Bhojwani</span>, a Product Designer crafting refined, minimal interfaces that just feel right.
+          I am <span class="hero-name-highlight">Nikhil Bhojwani</span>, a Product Designer crafting refined, minimal interfaces that just feel right.
         </h1>
 
         <div class="hero-role-pills reveal-fade" style="animation-delay: 0.4s;">
@@ -80,7 +71,10 @@
         </div>
         
         <div class="hero-ctas reveal-fade" style="animation-delay: 0.5s;">
-          <a href="#work-best" class="btn btn-primary">View my work</a>
+          <a href="#work-best" class="btn btn-primary">
+            <span>View my work</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 8px;"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
         </div>
       </div>
       
@@ -233,82 +227,62 @@
     </div>
   </section>
 
-  <!-- Interactive Design Craft & Product Pillars (2026 Trend) -->
+  <!-- Design Craft & Approach -->
   <section class="section-padding capabilities-section" id="craft" style="border-top: 1px solid var(--border)">
     <div class="container">
       <div class="craft-header-flex">
         <div>
-          <span class="section-label">Core Pillars &amp; Passion</span>
+          <span class="section-label">Approach</span>
           <h2 class="section-title-large">How I Think, Design &amp; Build</h2>
-          <p class="section-desc-subtle">Treating design as an engineering discipline: zero-friction UX, scalable systems, and obsessive micro-interactions.</p>
+          <p class="section-desc-subtle">I focus on making products simple to understand, consistent across screens, and pleasant to use every day.</p>
         </div>
       </div>
 
-      <!-- Interactive 4-Pillar Explorer -->
-      <div class="craft-interactive-deck">
-        <div class="craft-card active" data-pillar="frictionless">
-          <div class="craft-card-top">
-            <span class="craft-icon">⚡</span>
-            <span class="craft-badge">Easy to Use</span>
+      <!-- Clean 2x2 Framer-Style Principles Grid -->
+      <div class="craft-grid">
+        <div class="craft-item">
+          <div class="craft-item-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
           </div>
-          <h3 class="craft-card-title">Make it Simple</h3>
-          <p class="craft-card-desc">No confusion, no dead ends — just flows that work the first time, every time.</p>
-          <div class="craft-detail-preview">
-            <div class="craft-metric-chip"><strong>-60%</strong> Drop-offs</div>
-            <p class="craft-insight">At MediSetu, turned a 6-step booking process into 2 taps. Users loved it.</p>
-          </div>
+          <h3 class="craft-item-title">Clarity First</h3>
+          <p class="craft-item-desc">No clutter or confusing steps — just clean flows that make sense on the first try, whether someone is booking a doctor or tracking daily tasks.</p>
         </div>
 
-        <div class="craft-card" data-pillar="systems">
-          <div class="craft-card-top">
-            <span class="craft-icon">📐</span>
-            <span class="craft-badge">Consistent</span>
+        <div class="craft-item">
+          <div class="craft-item-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
           </div>
-          <h3 class="craft-card-title">Build Design Systems</h3>
-          <p class="craft-card-desc">Every component built once, used everywhere. Consistent, clean, and dev-ready.</p>
-          <div class="craft-detail-preview">
-            <div class="craft-metric-chip"><strong>100%</strong> Tokenized</div>
-            <p class="craft-insight">At Webknot, building a component system where every piece works perfectly together.</p>
-          </div>
+          <h3 class="craft-item-title">Structured Systems</h3>
+          <p class="craft-item-desc">Reusable Figma components, clear typography scales, and tokenized spacing so designs translate smoothly into production code.</p>
         </div>
 
-        <div class="craft-card" data-pillar="microdelight">
-          <div class="craft-card-top">
-            <span class="craft-icon">🪄</span>
-            <span class="craft-badge">Feels Alive</span>
+        <div class="craft-item">
+          <div class="craft-item-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
           </div>
-          <h3 class="craft-card-title">Small Details, Big Impact</h3>
-          <p class="craft-card-desc">The small moments — a smooth hover, a satisfying tap — make a great product feel human.</p>
-          <div class="craft-detail-preview">
-            <div class="craft-metric-chip"><strong>60 FPS</strong> Smooth Motion</div>
-            <p class="craft-insight">Every hover, tap, and transition is tuned to feel just right — nothing jarring, nothing slow.</p>
-          </div>
+          <h3 class="craft-item-title">Thoughtful Motion</h3>
+          <p class="craft-item-desc">Subtle hovers, smooth transitions, and responsive feedback that give a product warmth and polish without getting in the way.</p>
         </div>
 
-        <div class="craft-card" data-pillar="business">
-          <div class="craft-card-top">
-            <span class="craft-icon">📊</span>
-            <span class="craft-badge">Results-Driven</span>
+        <div class="craft-item">
+          <div class="craft-item-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20h20"/><path d="M5 20V10l5-5 4 4 5-6v17"/></svg>
           </div>
-          <h3 class="craft-card-title">Design That Moves Numbers</h3>
-          <p class="craft-card-desc">Good design isn't just pretty — it gets more people to stay, click, and come back.</p>
-          <div class="craft-detail-preview">
-            <div class="craft-metric-chip"><strong>+42%</strong> Usability Score</div>
-            <p class="craft-insight">NextLeap trained me to connect every design decision to real business outcomes and user behavior.</p>
-          </div>
+          <h3 class="craft-item-title">Purposeful Outcomes</h3>
+          <p class="craft-item-desc">Every layout choice starts with the user problem and business goal — balancing visual craft with real usability.</p>
         </div>
       </div>
 
       <!-- Quick Capabilities Chips -->
-      <div class="capabilities-grid" style="margin-top: 36px;">
+      <div class="capabilities-grid" style="margin-top: 32px;">
         <div class="capability-item">UX Discovery &amp; Strategy</div>
         <div class="capability-item">Figma Variables &amp; Tokens</div>
-        <div class="capability-item">Design Systems Architecture</div>
+        <div class="capability-item">Design Systems</div>
         <div class="capability-item">Interaction Prototyping</div>
-        <div class="capability-item">Frontend Development (HTML/CSS/JS)</div>
-        <div class="capability-item">User Research &amp; Heuristic Audits</div>
-        <div class="capability-item">Fintech &amp; HealthTech Product UX</div>
-        <div class="capability-item">Responsive Web &amp; Mobile Design</div>
+        <div class="capability-item">HTML / CSS / JS</div>
+        <div class="capability-item">User Research &amp; Audits</div>
+        <div class="capability-item">Fintech &amp; HealthTech UX</div>
+        <div class="capability-item">Responsive Web &amp; Mobile</div>
       </div>
     </div>
   </section>
@@ -529,7 +503,7 @@
   <!-- Site Footer Credits -->
   <footer class="site-footer">
     <div class="container footer-container">
-      <p>© 2026 Nikhil Bhojwani. Made with love and Framer-level detail.</p>
+      <p>© 2026 Nikhil Bhojwani — Jaipur, India</p>
       
       <div class="footer-socials">
         <a href="https://linkedin.com/in/nikhil-bhojwani-3a5972327" target="_blank" rel="noopener" class="footer-social-link">LinkedIn</a>

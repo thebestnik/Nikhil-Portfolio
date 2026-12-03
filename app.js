@@ -4,9 +4,7 @@
 
 document.addEventListener("DOMContentLoaded", () => {
   initTheme();
-  initCustomCursor();
   renderProjects();
-  initDynamicGlow();
   initHeroParallax();
   initTimelineAnimation();
   initScrollAnimations();
@@ -14,11 +12,9 @@ document.addEventListener("DOMContentLoaded", () => {
   initEmailClipboard();
   initHeaderHide();
   initFaqAccordion();
-  initInteractiveCardSpotlights();
   initProjectFilterTabs();
   initKeyboardShortcuts();
   initMultilingualMascot();
-  initCraftCards();
   
   // Clean up any old identity mode attributes
   document.documentElement.removeAttribute("data-mode");
@@ -30,13 +26,8 @@ function initTheme() {
   const toggleBtn = document.getElementById("themeToggle");
   const storedTheme = localStorage.getItem("theme");
   
-  // Default to system settings or light
-  let currentTheme = "light";
-  if (storedTheme) {
-    currentTheme = storedTheme;
-  } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
-    currentTheme = "dark";
-  }
+  // Default to warm creamy light theme unless user explicitly chose dark
+  let currentTheme = storedTheme ? storedTheme : "light";
   
   document.documentElement.setAttribute("data-theme", currentTheme);
   
@@ -47,7 +38,7 @@ function initTheme() {
       
       document.documentElement.setAttribute("data-theme", nextTheme);
       localStorage.setItem("theme", nextTheme);
-      showToast(nextTheme === "dark" ? "🌙 Dark theme active (Press T)" : "☀️ Light theme active (Press T)");
+      showToast(nextTheme === "dark" ? "🌙 Dark theme active (Press T)" : "☀️ Cream theme active (Press T)");
     });
   }
 }
@@ -209,10 +200,6 @@ function renderProjects() {
       actionGrid.appendChild(card);
     }
   });
-  
-  // Initialize 3D Perspective Tilt & Spotlight card coordinates
-  init3DTilt();
-  initInteractiveCardSpotlights();
 }
 
 /* --- Project Case Study Modal --- */
