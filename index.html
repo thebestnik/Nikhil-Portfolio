@@ -40,9 +40,9 @@
       </a>
       
       <nav class="nav-menu" id="navMenu">
+        <a href="#craft" class="nav-link">Craft</a>
         <a href="#work-best" class="nav-link">Selected Work</a>
         <a href="#work-labs" class="nav-link">Creative Work</a>
-        <a href="#craft" class="nav-link">Craft</a>
         <a href="#about" class="nav-link">About</a>
         <a href="#faq" class="nav-link">FAQ</a>
         <a href="https://linkedin.com/in/nikhil-bhojwani-3a5972327" target="_blank" rel="noopener" class="nav-link">LinkedIn</a>
@@ -119,55 +119,18 @@
               </svg>
             </div>
           </div>
+          <div class="hero-free-meta">
+            <span>EDITION: JAIPUR // BLR</span>
+            <span>·</span>
+            <span>60 FPS INTERACTION</span>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
   <!-- =======================================================================
-       CHAPTER 2: SELECTED WORK (Creamy Canvas — Interactive Work Shelf)
-       ======================================================================= -->
-  <section class="ps-canvas-light section-padding work-shelf-section" id="work-best">
-    <div class="container">
-      <header class="ps-shelf-header">
-        <div>
-          <span class="section-label">01 // Selected Work</span>
-          <h2 class="section-title-large">Products I've designed &amp; shipped.</h2>
-        </div>
-      </header>
-
-      <!-- Horizontal Interactive Shelf (Rendered dynamically via app.js) -->
-      <div class="ps-shelf" data-shelf>
-        <ol class="ps-shelf-list" id="workShelfList">
-          <!-- Populated by app.js from projects.js -->
-        </ol>
-      </div>
-    </div>
-  </section>
-
-  <!-- =======================================================================
-       CHAPTER 3: CREATIVE & FRONTEND WORK (Dark Canvas — Interactive Work Shelf)
-       ======================================================================= -->
-  <section class="ps-canvas-dark section-padding work-shelf-section" id="work-labs">
-    <div class="container">
-      <header class="ps-shelf-header">
-        <div>
-          <span class="section-label">02 // Creative &amp; Frontend Work</span>
-          <h2 class="section-title-large">Interactive Builds &amp; Visual Explorations.</h2>
-        </div>
-      </header>
-
-      <!-- Horizontal Interactive Shelf (Rendered dynamically via app.js) -->
-      <div class="ps-shelf ps-shelf-dark" data-shelf>
-        <ol class="ps-shelf-list" id="labsShelfList">
-          <!-- Populated by app.js from projects.js -->
-        </ol>
-      </div>
-    </div>
-  </section>
-
-  <!-- =======================================================================
-       CHAPTER 4: SHOWCASE STRIP (Creamy Canvas — Compact Project Marquee)
+       CHAPTER 2: SHOWCASE STRIP (Light Canvas — PS5 Games Strip Inspired)
        ======================================================================= -->
   <section class="ps-canvas-light quote-accent-section">
     <div class="container">
@@ -181,10 +144,15 @@
         <!-- Populated dynamically via app.js with all projects in an infinite circular loop -->
       </div>
     </div>
+    <div class="quote-text-container">
+      <h2 class="quote-line dark-text">INTUITIVE</h2>
+      <h2 class="quote-line blue-text">— ENGINEERED — HUMAN</h2>
+      <h2 class="quote-line dark-text">BUILT TO BE FELT</h2>
+    </div>
   </section>
 
   <!-- =======================================================================
-       CHAPTER 5: DESIGN CRAFT (Dark Canvas — DualSense Feature Carousel)
+       CHAPTER 3: DESIGN CRAFT (Dark Canvas — DualSense Feature Carousel)
        ======================================================================= -->
   <section class="ps-canvas-dark section-padding capabilities-section" id="craft">
     <div class="container">
@@ -211,37 +179,43 @@
             <span class="ps-tab-num">01</span>
             <span class="ps-tab-info">
               <strong>Make it Simple</strong>
+              <small>Easy to Use</small>
             </span>
           </button>
           <button class="ps-feature-tab" data-index="1" role="tab" aria-selected="false">
             <span class="ps-tab-num">02</span>
             <span class="ps-tab-info">
               <strong>Build Design Systems</strong>
+              <small>Consistent</small>
             </span>
           </button>
           <button class="ps-feature-tab" data-index="2" role="tab" aria-selected="false">
             <span class="ps-tab-num">03</span>
             <span class="ps-tab-info">
               <strong>Small Details, Big Impact</strong>
+              <small>Feels Alive</small>
             </span>
           </button>
           <button class="ps-feature-tab" data-index="3" role="tab" aria-selected="false">
             <span class="ps-tab-num">04</span>
             <span class="ps-tab-info">
               <strong>Design That Moves Numbers</strong>
+              <small>Results-Driven</small>
             </span>
           </button>
         </div>
 
         <div class="ps-dualsense-stage" id="craftSpotlightStage">
+          <div class="ps-stage-glow"></div>
           <div class="ps-stage-content">
             <div class="ps-stage-top">
+              <span class="ps-stage-badge" id="stageBadge">⚡ Easy to Use</span>
               <div class="ps-stage-metric" id="stageMetric"><strong>-60%</strong> Drop-offs</div>
             </div>
             <h3 class="ps-stage-title" id="stageTitle">Make it Simple</h3>
             <p class="ps-stage-desc" id="stageDesc">No confusion, no dead ends — just flows that work the first time, every time.</p>
             <div class="ps-stage-insight-box">
-              <span class="ps-insight-label">In Practice</span>
+              <span class="ps-insight-label">FIELD PROOF</span>
               <p id="stageInsight">At MediSetu, turned a 6-step booking process into 2 taps. Users loved it.</p>
             </div>
           </div>
@@ -252,6 +226,60 @@
             <span class="ps-dot" data-index="3"></span>
           </div>
         </div>
+      </div>
+
+      <!-- Quick Capabilities Chips -->
+      <div class="capabilities-grid" style="margin-top: 40px;">
+        <div class="capability-item">UX Discovery &amp; Strategy</div>
+        <div class="capability-item">Figma Variables &amp; Tokens</div>
+        <div class="capability-item">Design Systems Architecture</div>
+        <div class="capability-item">Interaction Prototyping</div>
+        <div class="capability-item">Frontend Development (HTML/CSS/JS)</div>
+        <div class="capability-item">User Research &amp; Heuristic Audits</div>
+        <div class="capability-item">Fintech &amp; HealthTech Product UX</div>
+        <div class="capability-item">Responsive Web &amp; Mobile Design</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       CHAPTER 4: SELECTED WORK (Light Canvas — Anushka-Inspired Work Shelf)
+       ======================================================================= -->
+  <section class="ps-canvas-light section-padding work-shelf-section" id="work-best">
+    <div class="container">
+      <header class="ps-shelf-header">
+        <div>
+          <span class="section-label">01 // Selected Work</span>
+          <h2 class="section-title-large">Products I've designed &amp; shipped.</h2>
+        </div>
+      </header>
+
+      <!-- Horizontal Interactive Shelf (Rendered dynamically via app.js) -->
+      <div class="ps-shelf" data-shelf>
+        <ol class="ps-shelf-list" id="workShelfList">
+          <!-- Populated by app.js from projects.js -->
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       CHAPTER 5: CREATIVE & FRONTEND WORK (Dark Canvas — Interactive Work Shelf)
+       ======================================================================= -->
+  <section class="ps-canvas-dark section-padding work-shelf-section" id="work-labs">
+    <div class="container">
+      <header class="ps-shelf-header">
+        <div>
+          <span class="section-label">02 // Creative &amp; Frontend Work</span>
+          <h2 class="section-title-large">Interactive Builds &amp; Visual Explorations.</h2>
+        </div>
+      </header>
+
+      <!-- Horizontal Interactive Shelf (Rendered dynamically via app.js) -->
+      <div class="ps-shelf ps-shelf-dark" data-shelf>
+        <ol class="ps-shelf-list" id="labsShelfList">
+          <!-- Populated by app.js from projects.js -->
+        </ol>
       </div>
     </div>
   </section>
