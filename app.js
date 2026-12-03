@@ -29,8 +29,23 @@ document.addEventListener("DOMContentLoaded", () => {
 
 /* --- Theme Management --- */
 function initTheme() {
-  localStorage.removeItem("theme");
-  document.documentElement.setAttribute("data-theme", "ps5");
+  const toggleBtn = document.getElementById("themeToggle");
+  const storedTheme = localStorage.getItem("theme");
+  
+  // Default to PlayStation 5 three-canvas mode
+  let currentTheme = storedTheme || "ps5";
+  document.documentElement.setAttribute("data-theme", currentTheme);
+  
+  if (toggleBtn) {
+    toggleBtn.addEventListener("click", () => {
+      let activeTheme = document.documentElement.getAttribute("data-theme");
+      let nextTheme = activeTheme === "light" ? "ps5" : "light";
+      
+      document.documentElement.setAttribute("data-theme", nextTheme);
+      localStorage.setItem("theme", nextTheme);
+      showToast(nextTheme === "ps5" ? "🎮 PS5 Cinematic Mode (Press T)" : "☀️ Light Contrast Mode (Press T)");
+    });
+  }
 }
 
 /* --- Interactive Custom Cursor --- */
@@ -140,14 +155,15 @@ function buildShelfList(listEl, listId, items, contextMap) {
     li.setAttribute("data-item", idx);
 
     const isVideo = proj.cover && (proj.cover.endsWith(".mp4") || proj.cover.endsWith(".webm"));
+    const tagsHtml = proj.tags.map(tag => `<span class="tag-badge">${tag}</span>`).join("");
     const contextLine = contextMap[proj.id] || proj.role;
 
     const primaryCtaText = proj.hasCaseStudy ? "Read the case study →" : "Explore project →";
     const liveBtnHtml = proj.link && proj.link !== "#" && proj.link !== ""
-      ? `<a href="${proj.link}" target="_blank" rel="noopener" class="ps-shelf-cover-btn-outline">Visit Live ↗</a>`
+      ? `<a href="${proj.link}" target="_blank" rel="noopener" class="ps-shelf-btn-outline">Visit Live ↗</a>`
       : "";
     const mediumBtnHtml = proj.mediumLink
-      ? `<a href="${proj.mediumLink}" target="_blank" rel="noopener" class="ps-shelf-cover-btn-outline">Medium ↗</a>`
+      ? `<a href="${proj.mediumLink}" target="_blank" rel="noopener" class="ps-shelf-btn-outline">Medium ↗</a>`
       : "";
 
     li.innerHTML = `
@@ -157,27 +173,29 @@ function buildShelfList(listEl, listId, items, contextMap) {
         <span class="ps-shelf-dot" aria-hidden="true"></span>
       </button>
       <div class="ps-shelf-panel">
-        <div class="ps-shelf-cover-card">
-          <div class="ps-shelf-cover-frame">
-            ${isVideo
-              ? `<video class="ps-shelf-cover-media" src="${proj.cover}" autoplay loop muted playsinline></video>`
-              : `<img class="ps-shelf-cover-media" src="${proj.cover}" alt="${proj.title}" loading="lazy">`
-            }
+        <div class="ps-shelf-text">
+          <div class="ps-shelf-context">
+            <span>${proj.id}</span>
+            <span>·</span>
+            <span>${contextLine}</span>
           </div>
-          <div class="ps-shelf-cover-body">
-            <div class="ps-shelf-cover-context">
-              <span>${proj.id}</span>
-              <span>·</span>
-              <span>${contextLine}</span>
-            </div>
-            <h3 class="ps-shelf-cover-title">${proj.title}</h3>
-            <p class="ps-shelf-cover-desc">${proj.description}</p>
-            <div class="ps-shelf-actions">
-              <button type="button" class="btn btn-ps-primary ps-shelf-case-btn">${primaryCtaText}</button>
-              ${mediumBtnHtml}
-              ${liveBtnHtml}
-            </div>
+          <h3 class="ps-shelf-title">${proj.title}</h3>
+          <p class="ps-shelf-desc">${proj.description}</p>
+          <div class="ps-shelf-tags">
+            ${proj.metric ? `<span class="project-metric-badge" style="margin-bottom:0;">${proj.metric}</span>` : ""}
+            ${tagsHtml}
           </div>
+          <div class="ps-shelf-actions">
+            <button type="button" class="btn btn-ps-primary ps-shelf-case-btn">${primaryCtaText}</button>
+            ${mediumBtnHtml}
+            ${liveBtnHtml}
+          </div>
+        </div>
+        <div class="ps-shelf-media">
+          ${isVideo
+            ? `<video src="${proj.cover}" autoplay loop muted playsinline></video>`
+            : `<img src="${proj.cover}" alt="${proj.title}" loading="lazy">`
+          }
         </div>
       </div>
     `;
@@ -186,8 +204,7 @@ function buildShelfList(listEl, listId, items, contextMap) {
       setOpenShelfItem(listId, idx);
     });
 
-    const handleOpen = (e) => {
-      if (e.target.closest("a")) return;
+    const handleOpen = () => {
       if (!proj.hasCaseStudy && proj.link && proj.link !== "#" && proj.link !== "") {
         window.open(proj.link, "_blank", "noopener,noreferrer");
       } else {
@@ -196,7 +213,7 @@ function buildShelfList(listEl, listId, items, contextMap) {
     };
 
     li.querySelector(".ps-shelf-case-btn").addEventListener("click", handleOpen);
-    li.querySelector(".ps-shelf-cover-card").addEventListener("click", handleOpen);
+    li.querySelector(".ps-shelf-media").addEventListener("click", handleOpen);
 
     listEl.appendChild(li);
   });
@@ -828,7 +845,7 @@ function initCraftCards() {
       dot.classList.toggle("active", i === currentIndex);
     });
 
-    if (stageBadge) stageBadge.textContent = data.badge;
+    stageBadge.textContent = data.badge;
     stageMetric.innerHTML = `<strong>${data.metricNum}</strong> ${data.metricLabel}`;
     stageTitle.textContent = data.title;
     stageDesc.textContent = data.desc;

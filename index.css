@@ -10,21 +10,21 @@
   --ps-blue-deep: #00439c;
   --ps-blue-glow: rgba(0, 112, 209, 0.35);
 
-  /* Warm Matte Charcoal Canvas Tokens (Gaming Sections) */
-  --dark-bg: #161412;
-  --dark-surface: #1F1C18;
-  --dark-card: #26221D;
-  --dark-border: rgba(250, 244, 232, 0.11);
-  --dark-text: #FAF4E8;
-  --dark-muted: #BEB5A8;
+  /* Dark Canvas Tokens */
+  --dark-bg: #05070c;
+  --dark-surface: #0d111a;
+  --dark-card: #121724;
+  --dark-border: rgba(255, 255, 255, 0.1);
+  --dark-text: #ffffff;
+  --dark-muted: #9aa4b8;
 
-  /* Rich Creamy Alabaster Canvas Tokens (Editorial & Shelf Sections) */
-  --light-bg: #FAF4E8;
-  --light-surface: #F2E9D8;
-  --light-card: #FFFDF8;
-  --light-border: rgba(27, 24, 21, 0.09);
-  --light-text: #1B1815;
-  --light-muted: #5F574D;
+  /* Light Canvas Tokens */
+  --light-bg: #ffffff;
+  --light-surface: #f4f6f9;
+  --light-card: #ffffff;
+  --light-border: rgba(15, 23, 42, 0.08);
+  --light-text: #12141a;
+  --light-muted: #5a6478;
 
   /* Active Defaults (for modals/shared components) */
   --bg: var(--dark-bg);
@@ -135,8 +135,7 @@ img, video {
 .ps-canvas-dark {
   position: relative;
   background: radial-gradient(circle at 75% 15%, rgba(0, 112, 209, 0.14), transparent 50%),
-              radial-gradient(circle at 20% 80%, rgba(250, 244, 232, 0.04), transparent 45%),
-              linear-gradient(180deg, #151311 0%, #1D1A16 100%);
+              linear-gradient(180deg, #04060b 0%, #090d16 100%);
   color: var(--dark-text);
   overflow: hidden;
 }
@@ -156,11 +155,11 @@ img, video {
 }
 
 .section-padding {
-  padding: 68px 0;
+  padding: 112px 0;
 }
 
 .split-section {
-  padding: 68px 0;
+  padding: 112px 0;
 }
 
 /* ==========================================================================
@@ -244,10 +243,10 @@ body.cursor-view .custom-cursor-ring {
   position: sticky;
   top: 0;
   z-index: 1000;
-  background: rgba(22, 20, 18, 0.86);
+  background: rgba(8, 11, 18, 0.84);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  border-bottom: 1px solid rgba(250, 244, 232, 0.09);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   transition: transform 0.35s var(--ease-ps), background 0.3s ease;
 }
 
@@ -403,10 +402,11 @@ body.cursor-view .custom-cursor-ring {
    Chapter 1: Hero Section (PS5 Cinematic Hardware Launch)
    ========================================================================== */
 .hero {
-  padding: 48px 0 56px;
-  min-height: auto;
-  background: radial-gradient(ellipse 75% 65% at 70% 40%, rgba(0, 112, 209, 0.32), transparent 70%),
-              linear-gradient(180deg, #151311 0%, #1D1A16 100%);
+  padding: 56px 0 80px;
+  min-height: calc(100vh - 68px);
+  min-height: calc(100svh - 68px);
+  background: radial-gradient(ellipse 75% 65% at 70% 40%, rgba(0, 112, 209, 0.38), transparent 70%),
+              linear-gradient(180deg, #020817 0%, #041330 55%, #05183d 100%);
   display: flex;
   align-items: center;
 }
@@ -705,7 +705,7 @@ body.cursor-view .custom-cursor-ring {
    Chapter 2: Showcase Strip (Light Canvas)
    ========================================================================== */
 .quote-accent-section {
-  padding: 48px 0;
+  padding: 88px 0;
 }
 
 .ps-strip-header {
@@ -909,15 +909,15 @@ body.cursor-view .custom-cursor-ring {
 }
 
 .ps-feature-tab:hover {
-  background: rgba(250, 244, 232, 0.05);
-  border-color: rgba(250, 244, 232, 0.22);
+  background: rgba(0, 112, 209, 0.08);
+  border-color: rgba(0, 153, 255, 0.35);
 }
 
 .ps-feature-tab.active {
-  background: var(--dark-card);
-  border-color: rgba(250, 244, 232, 0.32);
-  color: var(--dark-text);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+  background: linear-gradient(90deg, rgba(0, 112, 209, 0.22), rgba(0, 112, 209, 0.06));
+  border-color: var(--ps-blue-bright);
+  color: #ffffff;
+  box-shadow: 0 10px 30px rgba(0, 112, 209, 0.2);
 }
 
 .ps-tab-num {
@@ -945,19 +945,26 @@ body.cursor-view .custom-cursor-ring {
 
 .ps-dualsense-stage {
   position: relative;
-  background: var(--dark-surface);
-  border: 1px solid var(--dark-border);
+  background: linear-gradient(145deg, #101625, #0a0e18);
+  border: 1px solid rgba(0, 153, 255, 0.25);
   border-radius: 20px;
   padding: 40px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   overflow: hidden;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.24);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
 }
 
 .ps-stage-glow {
-  display: none;
+  position: absolute;
+  top: -60px;
+  right: -60px;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0, 153, 255, 0.25), transparent 70%);
+  pointer-events: none;
 }
 
 .ps-stage-top {
@@ -1888,9 +1895,8 @@ body.cursor-view .custom-cursor-ring {
 
 .ps-shelf-list {
   display: flex;
-  align-items: stretch;
   list-style: none;
-  min-height: 590px;
+  min-height: 520px;
   width: 100%;
 }
 
@@ -1898,8 +1904,8 @@ body.cursor-view .custom-cursor-ring {
   display: flex;
   flex: 0 0 78px;
   min-width: 78px;
-  border-right: 1px solid var(--light-border);
-  background: var(--light-surface);
+  border-right: 1px solid rgba(15, 23, 42, 0.09);
+  background: #f8f9fb;
   transition: flex 0.55s var(--ease-ps), background 0.3s ease;
   overflow: hidden;
 }
@@ -1911,7 +1917,7 @@ body.cursor-view .custom-cursor-ring {
 .ps-shelf-item.is-open {
   flex: 1 1 0%;
   min-width: 0;
-  background: var(--light-card);
+  background: #ffffff;
 }
 
 .ps-shelf-spine {
@@ -1973,9 +1979,11 @@ body.cursor-view .custom-cursor-ring {
 .ps-shelf-panel {
   flex: 1 1 0%;
   min-width: 0;
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  gap: 36px;
   padding: 0;
+  align-items: center;
   opacity: 0;
   transform: translateX(16px);
   overflow: hidden;
@@ -1987,144 +1995,10 @@ body.cursor-view .custom-cursor-ring {
 }
 
 .ps-shelf-item.is-open .ps-shelf-panel {
-  padding: 20px;
+  padding: 40px;
   opacity: 1;
   transform: translateX(0);
   pointer-events: auto;
-}
-
-.ps-shelf-cover-card {
-  position: relative;
-  width: 100%;
-  flex: 1;
-  border-radius: 16px;
-  overflow: hidden;
-  background: var(--light-card);
-  border: 1px solid var(--light-border);
-  cursor: pointer;
-  display: flex;
-  flex-direction: column;
-  box-shadow: 0 10px 28px rgba(27, 24, 21, 0.08);
-}
-
-.ps-shelf-dark .ps-shelf-cover-card {
-  background: var(--dark-surface);
-  border-color: var(--dark-border);
-  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.3);
-}
-
-.ps-shelf-cover-frame {
-  width: 100%;
-  height: 320px;
-  flex-shrink: 0;
-  background: #F2E9D8;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-}
-
-.ps-shelf-dark .ps-shelf-cover-frame {
-  background: #141210;
-}
-
-.ps-shelf-cover-media {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  display: block;
-  transition: transform 0.55s var(--ease-ps);
-}
-
-.ps-shelf-cover-card:hover .ps-shelf-cover-media {
-  transform: scale(1.015);
-}
-
-.ps-shelf-cover-body {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  padding: 22px 26px 26px;
-  color: var(--light-text);
-}
-
-.ps-shelf-cover-body .ps-shelf-actions {
-  margin-top: auto;
-}
-
-.ps-shelf-dark .ps-shelf-cover-body {
-  color: var(--dark-text);
-}
-
-.ps-shelf-cover-context {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 0.82rem;
-  font-weight: 600;
-  color: var(--ps-blue);
-  margin-bottom: 6px;
-}
-
-.ps-shelf-dark .ps-shelf-cover-context {
-  color: #7cc4ff;
-}
-
-.ps-shelf-cover-title {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: clamp(1.5rem, 2.2vw, 2rem);
-  line-height: 1.15;
-  color: var(--light-text);
-  margin-bottom: 8px;
-}
-
-.ps-shelf-dark .ps-shelf-cover-title {
-  color: var(--dark-text);
-}
-
-.ps-shelf-cover-desc {
-  font-size: 0.96rem;
-  color: var(--light-muted);
-  line-height: 1.55;
-  max-width: 680px;
-  margin-bottom: 20px;
-}
-
-.ps-shelf-dark .ps-shelf-cover-desc {
-  color: var(--dark-muted);
-}
-
-.ps-shelf-cover-btn-outline {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 12px 22px;
-  border-radius: var(--radius-pill);
-  border: 1px solid var(--light-border);
-  color: var(--light-text);
-  font-size: 0.9rem;
-  font-weight: 600;
-  background: transparent;
-  cursor: pointer;
-  transition: all 0.25s ease;
-}
-
-.ps-shelf-cover-btn-outline:hover {
-  border-color: var(--ps-blue);
-  color: var(--ps-blue);
-  background: rgba(0, 112, 209, 0.05);
-}
-
-.ps-shelf-dark .ps-shelf-cover-btn-outline {
-  border-color: rgba(250, 244, 232, 0.24);
-  color: var(--dark-text);
-}
-
-.ps-shelf-dark .ps-shelf-cover-btn-outline:hover {
-  border-color: #7cc4ff;
-  color: #7cc4ff;
-  background: rgba(124, 196, 255, 0.08);
 }
 
 .ps-shelf-context {
@@ -2213,7 +2087,6 @@ body.cursor-view .custom-cursor-ring {
 @media (max-width: 960px) {
   .ps-shelf-list {
     flex-direction: column;
-    height: auto;
     min-height: auto;
   }
 
@@ -2224,7 +2097,7 @@ body.cursor-view .custom-cursor-ring {
     width: 100%;
     flex-direction: column;
     border-right: none;
-    border-bottom: 1px solid var(--light-border);
+    border-bottom: 1px solid rgba(15, 23, 42, 0.1);
   }
 
   .ps-shelf-spine {
@@ -2247,29 +2120,17 @@ body.cursor-view .custom-cursor-ring {
   .ps-shelf-panel {
     flex: none;
     width: 100%;
-    height: auto;
+    grid-template-columns: 1fr;
+    gap: 20px;
     max-height: 0;
-    padding: 0 16px;
+    padding: 0 20px;
     transform: translateY(8px);
   }
 
   .ps-shelf-item.is-open .ps-shelf-panel {
     max-height: 1400px;
-    padding: 16px;
-    transform: translateY(0);
-  }
-
-  .ps-shelf-cover-card {
-    height: auto;
-    min-height: auto;
-  }
-
-  .ps-shelf-cover-frame {
-    height: 240px;
-  }
-
-  .ps-shelf-cover-body {
     padding: 20px;
+    transform: translateY(0);
   }
 }
 
