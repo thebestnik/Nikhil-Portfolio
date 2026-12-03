@@ -914,10 +914,10 @@ body.cursor-view .custom-cursor-ring {
 }
 
 .ps-feature-tab.active {
-  background: linear-gradient(90deg, rgba(0, 112, 209, 0.22), rgba(0, 112, 209, 0.06));
-  border-color: var(--ps-blue-bright);
+  background: #141a29;
+  border-color: rgba(255, 255, 255, 0.28);
   color: #ffffff;
-  box-shadow: 0 10px 30px rgba(0, 112, 209, 0.2);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
 }
 
 .ps-tab-num {
@@ -945,26 +945,19 @@ body.cursor-view .custom-cursor-ring {
 
 .ps-dualsense-stage {
   position: relative;
-  background: linear-gradient(145deg, #101625, #0a0e18);
-  border: 1px solid rgba(0, 153, 255, 0.25);
+  background: #0d121f;
+  border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 20px;
   padding: 40px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   overflow: hidden;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
 }
 
 .ps-stage-glow {
-  position: absolute;
-  top: -60px;
-  right: -60px;
-  width: 240px;
-  height: 240px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(0, 153, 255, 0.25), transparent 70%);
-  pointer-events: none;
+  display: none;
 }
 
 .ps-stage-top {
