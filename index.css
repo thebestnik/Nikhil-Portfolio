@@ -1896,14 +1896,14 @@ body.cursor-view .custom-cursor-ring {
 .ps-shelf-list {
   display: flex;
   list-style: none;
-  min-height: 440px;
+  min-height: 360px;
   width: 100%;
 }
 
 .ps-shelf-item {
   display: flex;
-  flex: 0 0 78px;
-  min-width: 78px;
+  flex: 0 0 68px;
+  min-width: 68px;
   border-right: 1px solid rgba(15, 23, 42, 0.09);
   background: #f8f9fb;
   transition: flex 0.55s var(--ease-ps), background 0.3s ease;
@@ -1921,15 +1921,16 @@ body.cursor-view .custom-cursor-ring {
 }
 
 .ps-shelf-spine {
-  flex: 0 0 78px;
-  width: 78px;
+  flex: 0 0 68px;
+  width: 68px;
   border: none;
   background: transparent;
-  padding: 28px 0;
+  padding: 20px 0;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
+  gap: 12px;
   cursor: pointer;
   color: var(--light-text);
   transition: background 0.25s ease, color 0.25s ease;
@@ -1956,10 +1957,13 @@ body.cursor-view .custom-cursor-ring {
   writing-mode: vertical-rl;
   transform: rotate(180deg);
   font-family: var(--font-display);
-  font-size: 1.08rem;
+  font-size: 0.96rem;
   font-weight: 500;
   letter-spacing: 0.02em;
   white-space: nowrap;
+  max-height: 240px;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .ps-shelf-dot {
@@ -1981,7 +1985,7 @@ body.cursor-view .custom-cursor-ring {
   min-width: 0;
   display: grid;
   grid-template-columns: 1fr 1.05fr;
-  gap: 36px;
+  gap: 28px;
   padding: 0;
   align-items: center;
   opacity: 0;
@@ -1995,7 +1999,7 @@ body.cursor-view .custom-cursor-ring {
 }
 
 .ps-shelf-item.is-open .ps-shelf-panel {
-  padding: 40px;
+  padding: 28px 32px;
   opacity: 1;
   transform: translateX(0);
   pointer-events: auto;
