@@ -158,12 +158,13 @@ function buildShelfList(listEl, listId, items, contextMap) {
       </button>
       <div class="ps-shelf-panel">
         <div class="ps-shelf-cover-card">
-          ${isVideo
-            ? `<video class="ps-shelf-cover-media" src="${proj.cover}" autoplay loop muted playsinline></video>`
-            : `<img class="ps-shelf-cover-media" src="${proj.cover}" alt="${proj.title}" loading="lazy">`
-          }
-          <div class="ps-shelf-cover-scrim"></div>
-          <div class="ps-shelf-cover-overlay">
+          <div class="ps-shelf-cover-frame">
+            ${isVideo
+              ? `<video class="ps-shelf-cover-media" src="${proj.cover}" autoplay loop muted playsinline></video>`
+              : `<img class="ps-shelf-cover-media" src="${proj.cover}" alt="${proj.title}" loading="lazy">`
+            }
+          </div>
+          <div class="ps-shelf-cover-body">
             <div class="ps-shelf-cover-context">
               <span>${proj.id}</span>
               <span>·</span>
