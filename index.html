@@ -40,9 +40,9 @@
       </a>
       
       <nav class="nav-menu" id="navMenu">
-        <a href="#craft" class="nav-link">Craft</a>
         <a href="#work-best" class="nav-link">Selected Work</a>
         <a href="#work-labs" class="nav-link">Creative Work</a>
+        <a href="#craft" class="nav-link">Craft</a>
         <a href="#about" class="nav-link">About</a>
         <a href="#faq" class="nav-link">FAQ</a>
         <a href="https://linkedin.com/in/nikhil-bhojwani-3a5972327" target="_blank" rel="noopener" class="nav-link">LinkedIn</a>
@@ -125,7 +125,49 @@
   </section>
 
   <!-- =======================================================================
-       CHAPTER 2: SHOWCASE STRIP (Light Canvas — PS5 Games Strip Inspired)
+       CHAPTER 2: SELECTED WORK (Creamy Canvas — Interactive Work Shelf)
+       ======================================================================= -->
+  <section class="ps-canvas-light section-padding work-shelf-section" id="work-best">
+    <div class="container">
+      <header class="ps-shelf-header">
+        <div>
+          <span class="section-label">01 // Selected Work</span>
+          <h2 class="section-title-large">Products I've designed &amp; shipped.</h2>
+        </div>
+      </header>
+
+      <!-- Horizontal Interactive Shelf (Rendered dynamically via app.js) -->
+      <div class="ps-shelf" data-shelf>
+        <ol class="ps-shelf-list" id="workShelfList">
+          <!-- Populated by app.js from projects.js -->
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       CHAPTER 3: CREATIVE & FRONTEND WORK (Dark Canvas — Interactive Work Shelf)
+       ======================================================================= -->
+  <section class="ps-canvas-dark section-padding work-shelf-section" id="work-labs">
+    <div class="container">
+      <header class="ps-shelf-header">
+        <div>
+          <span class="section-label">02 // Creative &amp; Frontend Work</span>
+          <h2 class="section-title-large">Interactive Builds &amp; Visual Explorations.</h2>
+        </div>
+      </header>
+
+      <!-- Horizontal Interactive Shelf (Rendered dynamically via app.js) -->
+      <div class="ps-shelf ps-shelf-dark" data-shelf>
+        <ol class="ps-shelf-list" id="labsShelfList">
+          <!-- Populated by app.js from projects.js -->
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       CHAPTER 4: SHOWCASE STRIP (Creamy Canvas — Compact Project Marquee)
        ======================================================================= -->
   <section class="ps-canvas-light quote-accent-section">
     <div class="container">
@@ -139,15 +181,10 @@
         <!-- Populated dynamically via app.js with all projects in an infinite circular loop -->
       </div>
     </div>
-    <div class="quote-text-container">
-      <h2 class="quote-line dark-text">INTUITIVE</h2>
-      <h2 class="quote-line blue-text">— ENGINEERED — HUMAN</h2>
-      <h2 class="quote-line dark-text">BUILT TO BE FELT</h2>
-    </div>
   </section>
 
   <!-- =======================================================================
-       CHAPTER 3: DESIGN CRAFT (Dark Canvas — DualSense Feature Carousel)
+       CHAPTER 5: DESIGN CRAFT (Dark Canvas — DualSense Feature Carousel)
        ======================================================================= -->
   <section class="ps-canvas-dark section-padding capabilities-section" id="craft">
     <div class="container">
@@ -215,60 +252,6 @@
             <span class="ps-dot" data-index="3"></span>
           </div>
         </div>
-      </div>
-
-      <!-- Quick Capabilities Chips -->
-      <div class="capabilities-grid" style="margin-top: 40px;">
-        <div class="capability-item">UX Discovery &amp; Strategy</div>
-        <div class="capability-item">Figma Variables &amp; Tokens</div>
-        <div class="capability-item">Design Systems Architecture</div>
-        <div class="capability-item">Interaction Prototyping</div>
-        <div class="capability-item">Frontend Development (HTML/CSS/JS)</div>
-        <div class="capability-item">User Research &amp; Heuristic Audits</div>
-        <div class="capability-item">Fintech &amp; HealthTech Product UX</div>
-        <div class="capability-item">Responsive Web &amp; Mobile Design</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- =======================================================================
-       CHAPTER 4: SELECTED WORK (Light Canvas — Anushka-Inspired Work Shelf)
-       ======================================================================= -->
-  <section class="ps-canvas-light section-padding work-shelf-section" id="work-best">
-    <div class="container">
-      <header class="ps-shelf-header">
-        <div>
-          <span class="section-label">01 // Selected Work</span>
-          <h2 class="section-title-large">Products I've designed &amp; shipped.</h2>
-        </div>
-      </header>
-
-      <!-- Horizontal Interactive Shelf (Rendered dynamically via app.js) -->
-      <div class="ps-shelf" data-shelf>
-        <ol class="ps-shelf-list" id="workShelfList">
-          <!-- Populated by app.js from projects.js -->
-        </ol>
-      </div>
-    </div>
-  </section>
-
-  <!-- =======================================================================
-       CHAPTER 5: CREATIVE & FRONTEND WORK (Dark Canvas — Interactive Work Shelf)
-       ======================================================================= -->
-  <section class="ps-canvas-dark section-padding work-shelf-section" id="work-labs">
-    <div class="container">
-      <header class="ps-shelf-header">
-        <div>
-          <span class="section-label">02 // Creative &amp; Frontend Work</span>
-          <h2 class="section-title-large">Interactive Builds &amp; Visual Explorations.</h2>
-        </div>
-      </header>
-
-      <!-- Horizontal Interactive Shelf (Rendered dynamically via app.js) -->
-      <div class="ps-shelf ps-shelf-dark" data-shelf>
-        <ol class="ps-shelf-list" id="labsShelfList">
-          <!-- Populated by app.js from projects.js -->
-        </ol>
       </div>
     </div>
   </section>
