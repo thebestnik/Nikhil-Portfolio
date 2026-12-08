@@ -98,7 +98,7 @@
 html {
   scroll-behavior: smooth;
   font-size: 16px;
-  overflow-x: hidden;
+  overflow-x: clip;
   max-width: 100%;
 }
 
@@ -107,8 +107,9 @@ body {
   background: var(--dark-bg);
   color: var(--dark-text);
   line-height: 1.6;
-  overflow-x: hidden;
+  overflow-x: clip;
   max-width: 100%;
+  padding-top: 68px;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -137,21 +138,21 @@ img, video {
   background: radial-gradient(circle at 75% 15%, rgba(0, 112, 209, 0.14), transparent 50%),
               linear-gradient(180deg, #04060b 0%, #090d16 100%);
   color: var(--dark-text);
-  overflow: hidden;
+  overflow-x: clip;
 }
 
 .ps-canvas-light {
   position: relative;
   background: var(--light-bg);
   color: var(--light-text);
-  overflow: hidden;
+  overflow-x: clip;
 }
 
 .ps-canvas-blue {
   position: relative;
   background: linear-gradient(180deg, #003a8c 0%, #00439c 45%, #002b6b 100%);
   color: #ffffff;
-  overflow: hidden;
+  overflow-x: clip;
 }
 
 .section-padding {
@@ -240,10 +241,12 @@ body.cursor-view .custom-cursor-ring {
 }
 
 .site-header {
-  position: sticky;
+  position: fixed;
   top: 0;
+  left: 0;
+  right: 0;
   z-index: 1000;
-  background: rgba(8, 11, 18, 0.68);
+  background: rgba(8, 11, 18, 0.7);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
@@ -256,24 +259,34 @@ body.cursor-view .custom-cursor-ring {
   height: 68px;
 }
 
-.nav-container-centered {
+.ps-nav-symbols {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.ps-nav-sym-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  font-size: 0.95rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
   justify-content: center;
-  position: relative;
+  cursor: pointer;
+  transition: transform 0.2s var(--ease-ps), background 0.2s ease;
 }
 
-.nav-container-centered .nav-actions {
-  position: absolute;
-  right: 32px;
-}
-
-@media (max-width: 960px) {
-  .nav-container-centered {
-    justify-content: flex-end;
-  }
-
-  .nav-container-centered .nav-actions {
-    position: static;
-  }
+.ps-nav-sym-btn:hover {
+  transform: scale(1.18);
+  background: rgba(255, 255, 255, 0.12);
 }
 
 .logo {
@@ -1090,6 +1103,7 @@ body.cursor-view .custom-cursor-ring {
 .split-sidebar {
   position: sticky;
   top: 104px;
+  align-self: start;
 }
 
 .split-sidebar-title {

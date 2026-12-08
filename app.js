@@ -953,9 +953,9 @@ function initPlayStationSymbols() {
 
   const freqMap = {
     craft: 523.25, // C5
-    cycle: 587.33, // D5
-    work: 659.25,  // E5
-    labs: 783.99   // G5
+    work: 587.33,  // D5
+    labs: 659.25,  // E5
+    about: 783.99  // G5
   };
 
   buttons.forEach(btn => {
@@ -968,31 +968,16 @@ function initPlayStationSymbols() {
       spawnSymbolBurst(cx, cy);
       playPSChime(freqMap[action] || 587.33);
 
-      if (action === "craft") {
-        const craftSec = document.getElementById("craft");
-        if (craftSec) craftSec.scrollIntoView({ behavior: "smooth", block: "start" });
-        const nextBtn = document.getElementById("craftNextBtn");
-        if (nextBtn) nextBtn.click();
-        showToast("△ Jumped to Design Craft");
-      } else if (action === "cycle") {
-        const workSec = document.getElementById("work-best");
-        if (workSec) workSec.scrollIntoView({ behavior: "smooth", block: "start" });
-        setOpenShelfItem("workShelfList", activeShelfIndex + 1);
-        const activeProj = bestProjectsCache[activeShelfIndex];
-        if (activeProj) showToast(`○ Shelf ${activeProj.id}: ${activeProj.title}`);
-      } else if (action === "work") {
-        const workSec = document.getElementById("work-best");
-        if (workSec) workSec.scrollIntoView({ behavior: "smooth", block: "start" });
-        const activeProj = bestProjectsCache[activeShelfIndex];
-        if (activeProj) {
-          setTimeout(() => openProjectModal(activeProj), 350);
-        }
-      } else if (action === "labs") {
-        const labsSec = document.getElementById("work-labs");
-        if (labsSec) labsSec.scrollIntoView({ behavior: "smooth", block: "start" });
-        setOpenShelfItem("labsShelfList", activeLabsShelfIndex + 1);
-        const activeLab = labsProjectsCache[activeLabsShelfIndex];
-        if (activeLab) showToast(`□ Creative Work ${activeLab.id}: ${activeLab.title}`);
+      const targetMap = {
+        craft: "craft",
+        work: "work-best",
+        labs: "work-labs",
+        about: "about"
+      };
+      const targetId = targetMap[action];
+      if (targetId) {
+        const el = document.getElementById(targetId);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
       }
     });
   });
