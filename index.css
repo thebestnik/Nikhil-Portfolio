@@ -150,12 +150,13 @@ body.upside-down .upside-down-spores {
    Two-Column Lite.html Inspired Layout
    ========================================================================== */
 .retro-app {
-  max-width: 1240px;
-  margin: 0 auto;
-  padding: 36px 28px 80px;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 20px 24px 56px;
   display: grid;
-  grid-template-columns: 280px 1fr;
-  gap: 44px;
+  grid-template-columns: 270px 1fr;
+  gap: 28px;
   align-items: start;
   position: relative;
   z-index: 2;
@@ -1146,4 +1147,66 @@ body.upside-down .toggle-led {
     width: 200px;
     height: 145px;
   }
+}
+
+
+/* ==========================================================================
+   Upside Down Creatures (Mind Flayer, Demobats, Creeping Vines)
+   ========================================================================== */
+.upside-down-creatures {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+  overflow: hidden;
+}
+
+body.upside-down .upside-down-creatures {
+  opacity: 1;
+}
+
+.ud-creature {
+  position: absolute;
+  color: rgba(225, 29, 72, 0.24);
+  filter: drop-shadow(0 0 22px rgba(225, 29, 72, 0.45));
+}
+
+.ud-mindflayer {
+  top: 24px;
+  right: 36px;
+  width: 300px;
+  animation: mindFlayerLoom 8s ease-in-out infinite;
+}
+
+.ud-demobat-1 {
+  top: 22%;
+  left: 16%;
+  width: 90px;
+  animation: demobatFly 11s ease-in-out infinite;
+}
+
+.ud-demobat-2 {
+  bottom: 24%;
+  right: 12%;
+  width: 72px;
+  animation: demobatFly 9s ease-in-out infinite reverse;
+}
+
+.ud-vines {
+  bottom: 0;
+  left: 0;
+  width: 260px;
+  color: rgba(159, 18, 57, 0.35);
+}
+
+@keyframes mindFlayerLoom {
+  0%, 100% { transform: translateY(0) scale(1); opacity: 0.85; }
+  50% { transform: translateY(-10px) scale(1.04); opacity: 1; }
+}
+
+@keyframes demobatFly {
+  0%, 100% { transform: translate(0, 0) rotate(-4deg); }
+  50% { transform: translate(32px, -18px) rotate(6deg); }
 }
