@@ -250,28 +250,73 @@ function renderProjectMarquee() {
 }
 
 function renderProjects() {
-  const shelfList = document.getElementById("workShelfList");
-  const labsShelfList = document.getElementById("labsShelfList");
-  
+  const bestGrid = document.getElementById("bestWorksGrid");
+  const labsGrid = document.getElementById("labsGrid");
+
   if (typeof projects === "undefined") return;
 
   renderProjectMarquee();
 
-  bestProjectsCache = projects.filter(p => p.category === "best");
-  buildShelfList(shelfList, "workShelfList", bestProjectsCache, {
-    "01": "For patients across Jaipur",
-    "02": "For distraction-free daily focus",
-    "03": "For confident new investors"
+  if (bestGrid) bestGrid.innerHTML = "";
+  if (labsGrid) labsGrid.innerHTML = "";
+
+  projects.forEach((proj) => {
+    const card = document.createElement("div");
+    card.className = "project-card reveal interactive-card fade-in";
+
+    const tagsHtml = proj.tags.map(tag => `<span class="tag-badge">${tag}</span>`).join("");
+    const actionBtnHtml = `
+      <button class="project-action-btn" aria-label="Open project case study">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+        </svg>
+      </button>
+    `;
+
+    const categoryLabel = proj.category === "best" ? "Product Design" : "Frontend & Visual";
+    const isVideo = proj.cover && (proj.cover.endsWith(".mp4") || proj.cover.endsWith(".webm") || proj.cover.endsWith(".mov"));
+
+    card.innerHTML = `
+      <div class="project-cover-container">
+        ${isVideo
+          ? `<video class="project-cover-img" src="${proj.cover}" autoplay loop muted playsinline></video>`
+          : `<img class="project-cover-img" src="${proj.cover}" alt="${proj.title} Cover Image" loading="lazy">`
+        }
+      </div>
+      <div class="project-card-info">
+        ${proj.metric ? `<div class="project-metric-badge">${proj.metric}</div>` : ""}
+        <span class="project-category-meta">${categoryLabel}</span>
+        <div class="project-title-row">
+          <h3 class="project-title">${proj.title}</h3>
+          ${actionBtnHtml}
+        </div>
+        <p class="project-description">${proj.description}</p>
+        <div class="project-tags">${tagsHtml}</div>
+      </div>
+    `;
+
+    card.addEventListener("click", () => {
+      if (!proj.hasCaseStudy && proj.link && proj.link !== "#" && proj.link !== "") {
+        window.open(proj.link, "_blank", "noopener,noreferrer");
+      } else {
+        openProjectModal(proj);
+      }
+    });
+
+    card.addEventListener("mouseenter", () => {
+      document.body.classList.add("cursor-view");
+    });
+    card.addEventListener("mouseleave", () => {
+      document.body.classList.remove("cursor-view");
+    });
+
+    if (proj.category === "best" && bestGrid) {
+      bestGrid.appendChild(card);
+    } else if (proj.category === "labs" && labsGrid) {
+      labsGrid.appendChild(card);
+    }
   });
 
-  labsProjectsCache = projects.filter(p => p.category === "labs");
-  buildShelfList(labsShelfList, "labsShelfList", labsProjectsCache, {
-    "04": "Clinical branding & local SEO",
-    "05": "Interactive canvas video-scrub",
-    "06": "Character ability motion showcase",
-    "07": "Comic-inspired interactive layout"
-  });
-  
   // Initialize 3D Perspective Tilt & Spotlight card coordinates
   init3DTilt();
   initInteractiveCardSpotlights();
@@ -981,7 +1026,7 @@ function initAstroGuide() {
 
   const ASTRO_REPLIES = {
     welcome: "Hi, I'm Astro Bot! How can I help you explore Nikhil's portfolio?",
-    about: "Nikhil Bhojwani is a Product Designer based in Jaipur & Bangalore. He's currently a Product Design Intern at Webknot Technologies and a NextLeap Fellow — focused on making complex products feel effortless.",
+    about: "Nikhil Bhojwani is a Product Designer based in Jaipur & Bangalore. He previously worked as a Product Design Intern at Webknot Technologies and completed the NextLeap Product Design Fellowship — focused on making complex products feel effortless.",
     work: "Nikhil's flagship case studies include MediSetu (45% faster patient booking), tickit (98% focus retention), and Paperbull (featured Medium fintech UX study). Let me take you to Selected Work!",
     copied: "Copied! Nikhil's email is bhojwaninikhil12@gmail.com — feel free to reach out anytime."
   };
