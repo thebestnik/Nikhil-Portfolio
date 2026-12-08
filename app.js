@@ -196,11 +196,25 @@ function initSideNavScrollSpy() {
 /* --- Upside Down Mode Toggle --- */
 function initUpsideDownToggle() {
   const btn = document.getElementById("upsideDownToggle");
+  const commsOutput = document.getElementById("hawkinsOutput");
+  const statusEl = document.querySelector(".side-status");
   if (!btn) return;
 
   btn.addEventListener("click", () => {
     const isActive = document.body.classList.toggle("upside-down");
     btn.setAttribute("aria-pressed", isActive ? "true" : "false");
+
+    if (statusEl) {
+      statusEl.innerHTML = isActive
+        ? '<span class="status-dot" aria-hidden="true"></span>In the Upside Down'
+        : '<span class="status-dot" aria-hidden="true"></span>Open to new roles';
+    }
+    if (commsOutput) {
+      commsOutput.textContent = isActive
+        ? '"Welcome to the Upside Down." Signal static detected — all of Nikhil\'s work is still live below.'
+        : '"Friends don\'t lie." Ask anything about Nikhil\'s work, background, or grab his email below.';
+    }
+
     showToast(isActive ? "Entered the Upside Down" : "Returned to Hawkins 1983");
   });
 }
