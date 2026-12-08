@@ -3,7 +3,7 @@ const projects = [
     id: "01",
     title: "MediSetu Patient App",
     role: "Lead Product Designer",
-    timeline: "2026",
+    timeline: "Feb 2026 — Jun 2026",
     description: "Designed end-to-end UI/UX screens for a healthcare platform serving patients across Jaipur.",
     tags: ["Figma", "User Research", "Prototyping", "Design Systems"],
     link: "#",

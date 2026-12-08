@@ -273,7 +273,6 @@ function renderProjects() {
       </button>
     `;
 
-    const categoryLabel = proj.category === "best" ? "Product Design" : "Frontend & Visual";
     const isVideo = proj.cover && (proj.cover.endsWith(".mp4") || proj.cover.endsWith(".webm") || proj.cover.endsWith(".mov"));
 
     card.innerHTML = `
@@ -285,7 +284,6 @@ function renderProjects() {
       </div>
       <div class="project-card-info">
         ${proj.metric ? `<div class="project-metric-badge">${proj.metric}</div>` : ""}
-        <span class="project-category-meta">${categoryLabel}</span>
         <div class="project-title-row">
           <h3 class="project-title">${proj.title}</h3>
           ${actionBtnHtml}
@@ -530,21 +528,7 @@ function initEmailClipboard() {
 function initHeaderHide() {
   const header = document.querySelector(".site-header");
   if (!header) return;
-  
-  let lastScrollY = window.scrollY;
-  
-  window.addEventListener("scroll", () => {
-    if (window.scrollY > 100) {
-      if (window.scrollY > lastScrollY) {
-        header.classList.add("hide");
-      } else {
-        header.classList.remove("hide");
-      }
-    } else {
-      header.classList.remove("hide");
-    }
-    lastScrollY = window.scrollY;
-  });
+  header.classList.remove("hide", "header-hidden");
 }
 
 /* --- Mouse-Follow Ambient Glow Spotlight --- */
