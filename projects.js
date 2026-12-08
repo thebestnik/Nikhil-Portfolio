@@ -24,8 +24,7 @@ const projects = [
     cover: "https://nikhil-bhojwani-portfolio-1067926082825.asia-southeast1.run.app/assets/regenerated_image_1778445060193-C2m7wRBR.png",
     mediumLink: "https://medium.com/@bhojwaninikhil12",
     hasCaseStudy: true,
-    category: "best",
-    metric: "98% focus retention"
+    category: "best"
   },
   {
     id: "03",

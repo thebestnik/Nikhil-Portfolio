@@ -527,8 +527,18 @@ function initEmailClipboard() {
 /* --- Smart Header Hiding (Scroll Down Hide, Scroll Up Show) --- */
 function initHeaderHide() {
   const header = document.querySelector(".site-header");
-  if (!header) return;
-  header.classList.remove("hide", "header-hidden");
+  if (header) header.classList.remove("hide", "header-hidden");
+
+  const backToTopBtn = document.getElementById("backToTopBtn");
+  if (backToTopBtn) {
+    window.addEventListener("scroll", () => {
+      backToTopBtn.classList.toggle("visible", window.scrollY > 320);
+    }, { passive: true });
+
+    backToTopBtn.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
 }
 
 /* --- Mouse-Follow Ambient Glow Spotlight --- */
