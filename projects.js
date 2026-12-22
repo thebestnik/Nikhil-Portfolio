@@ -1,6 +1,19 @@
 const projects = [
   {
     id: "01",
+    title: "Groww × Steady: Calm SIP Layer",
+    role: "Product Designer (NextLeap)",
+    timeline: "2026",
+    description: "Designed a calm, non-blocking in-app dip & unit-math layer inside Groww to help first-time SIP investors understand market drawdowns without panic-selling.",
+    tags: ["Figma", "UX Research", "Fintech", "Behavioral Design"],
+    link: "https://www.figma.com/proto/OloGl7c2XDQSwfdhgCyIW8/Final-screens?node-id=4-407&viewport=1958%2C1541%2C0.22&t=jJpnhH1yrzXyLnqJ-1&scaling=contain&content-scaling=responsive&starting-point-node-id=4%3A407&page-id=0%3A1",
+    cover: "assets/groww_steady_cover.jpg",
+    hasCaseStudy: true,
+    category: "best",
+    metric: "NextLeap Case Study"
+  },
+  {
+    id: "02",
     title: "MediSetu Patient App",
     role: "Lead Product Designer",
     timeline: "Feb 2026 — Jun 2026",
@@ -14,7 +27,7 @@ const projects = [
     metric: "45% faster booking"
   },
   {
-    id: "02",
+    id: "03",
     title: "tickit: Daily Tracker",
     role: "Product Designer",
     timeline: "2025",
@@ -27,7 +40,7 @@ const projects = [
     category: "best"
   },
   {
-    id: "03",
+    id: "04",
     title: "Paperbull UX & Investment Training",
     role: "Lead Product Designer",
     timeline: "2026",
@@ -39,19 +52,6 @@ const projects = [
     hasCaseStudy: true,
     category: "best",
     metric: "Featured Medium Case Study"
-  },
-  {
-    id: "04",
-    title: "Groww × Steady: Calm SIP Layer",
-    role: "Product Designer (NextLeap)",
-    timeline: "2026",
-    description: "Designed a calm, non-blocking in-app dip & unit-math layer inside Groww to help first-time SIP investors understand market drawdowns without panic-selling.",
-    tags: ["Figma", "UX Research", "Fintech", "Behavioral Design"],
-    link: "https://www.figma.com/proto/OloGl7c2XDQSwfdhgCyIW8/Final-screens?node-id=4-407&viewport=1958%2C1541%2C0.22&t=jJpnhH1yrzXyLnqJ-1&scaling=contain&content-scaling=responsive&starting-point-node-id=4%3A407&page-id=0%3A1",
-    cover: "assets/groww_steady_cover.jpg",
-    hasCaseStudy: true,
-    category: "best",
-    metric: "NextLeap Case Study"
   },
   {
     id: "05",

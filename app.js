@@ -242,7 +242,7 @@ function initHawkinsComms() {
 
   const replies = {
     about: "Nikhil Bhojwani is a Product Designer based in Jaipur & Bangalore. He previously interned at Webknot Technologies (Aug–Nov 2026), led MediSetu's UX (Feb–Jun 2026), and completed the NextLeap Fellowship.",
-    work: "Taking you to Selected Work — featuring MediSetu (45% faster booking), tickit, Paperbull, and Groww × Steady.",
+    work: "Taking you to Selected Work — featuring Groww × Steady, MediSetu (45% faster booking), tickit, and Paperbull.",
     copied: "Email copied: bhojwaninikhil12@gmail.com — Channel 11 standing by."
   };
 
