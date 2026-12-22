@@ -119,6 +119,7 @@ function openProjectModal(project) {
   else if (project.title.includes("Sakarwal")) contextText = "Medical Branding & SEO";
   else if (project.title.includes("Élixir")) contextText = "Luxury E-Commerce & Canvas";
   else if (project.title.includes("tickit")) contextText = "Utility Product Design";
+  else if (project.title.includes("Groww")) contextText = "Fintech & Behavioral UX (NextLeap)";
   modal.querySelector("#modalContext").innerText = contextText;
 
   let contentHtml = `<p>${project.description}</p>`;
@@ -144,6 +145,17 @@ function openProjectModal(project) {
     contentHtml = `
       <p>tickit is a minimal daily task tracker focused on clean visual hierarchy and distraction-free daily planning.</p>
     `;
+  } else if (project.title.includes("Groww")) {
+    contentHtml = `
+      <p><strong>Groww × Steady</strong> is a NextLeap Product Design case study addressing why first-time Mutual Fund SIP investors panic and redeem at a loss the first time their portfolio turns red.</p>
+      <p>Backed by 15+ survey responses and 10+ user interviews, I rejected forced 24-hour cooling locks and hidden losses in favor of a calm, reversible 6-screen in-app layer.</p>
+      <ul>
+        <li><strong>One-Tap Market Context:</strong> Replaced panic red with muted amber and an instant <em>Nifty 50 vs. Your Fund</em> comparison sheet so beginners see market-wide dips aren't fund failure.</li>
+        <li><strong>Paper Loss Mirror &amp; Unit Math:</strong> Clarifies unrealised loss vs. real loss and how lower NAV buys more units, with a 1-tap <em>Skip to options</em> (zero forced delay).</li>
+        <li><strong>Flexible Middle Paths:</strong> Added 1–3 month <em>Pause SIP</em> with reminders, custom <em>Step-Down/Up</em> previews, fact-only <em>Ask GR-1</em> AI Q&amp;A, and transparent exit-load &amp; STCG tax breakdowns.</li>
+        <li><strong>Target Outcomes:</strong> ≥80% beginner confidence in control, +15–20% 6-month SIP continuity, and 0% blocked exits. <em>(Prototype optimized for iPhone 15 frame — Mutual Fund SIP flow)</em>.</li>
+      </ul>
+    `;
   }
 
   if (project.mediumLink) {
@@ -154,9 +166,12 @@ function openProjectModal(project) {
     `;
   }
   if (project.link && project.link !== "#" && project.link !== "") {
+    const isFigmaProto = project.link.includes("figma.com");
+    const btnClass = project.mediumLink ? "btn-retro-ghost" : "btn-retro-primary";
+    const btnLabel = isFigmaProto ? "View Live Figma Prototype ↗" : "Visit Live Website ↗";
     contentHtml += `
       <div style="margin-top:16px;">
-        <a href="${project.link}" target="_blank" rel="noopener" class="btn-retro-ghost">Visit Live Website ↗</a>
+        <a href="${project.link}" target="_blank" rel="noopener" class="${btnClass}">${btnLabel}</a>
       </div>
     `;
   }
@@ -227,7 +242,7 @@ function initHawkinsComms() {
 
   const replies = {
     about: "Nikhil Bhojwani is a Product Designer based in Jaipur & Bangalore. He previously interned at Webknot Technologies (Aug–Nov 2026), led MediSetu's UX (Feb–Jun 2026), and completed the NextLeap Fellowship.",
-    work: "Taking you to Selected Work — featuring MediSetu (45% faster booking), tickit, and Paperbull.",
+    work: "Taking you to Selected Work — featuring MediSetu (45% faster booking), tickit, Paperbull, and Groww × Steady.",
     copied: "Email copied: bhojwaninikhil12@gmail.com — Channel 11 standing by."
   };
 
